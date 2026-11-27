@@ -14,102 +14,36 @@
         --white: #ffffff;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: "PingFang SC", "Microsoft YaHei", sans-serif; }
-    body { 
-        background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
-        background: var(--bg);
-        color: var(--text); 
-        padding-bottom: 30px;
-        -webkit-tap-highlight-color: transparent;
-    }
-    header { 
-        background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
-        padding: 25px 20px; 
-        text-align: center; 
-        border-radius: 0 0 30px 30px; 
-        box-shadow: 0 6px 20px rgba(255, 154, 158, 0.3);
-        color: #fff;
-    }
+    body { background: var(--bg); color: var(--text); padding-bottom: 30px; -webkit-tap-highlight-color: transparent; }
+    header { background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%); padding: 25px 20px; text-align: center; border-radius: 0 0 30px 30px; box-shadow: 0 6px 20px rgba(255, 154, 158, 0.3); color: #fff; }
     header h1 { font-size: 24px; margin-bottom: 5px; text-shadow: 1px 1px 2px rgba(0,0,0,0.1); }
     header p { font-size: 13px; opacity: 0.9; }
-    
     .container { padding: 15px; max-width: 600px; margin: 0 auto; }
-    
-    .panel { 
-        background: var(--white); 
-        border-radius: 20px; 
-        padding: 18px; 
-        box-shadow: 0 4px 15px rgba(0,0,0,0.03); 
-        margin-bottom: 15px;
-        border: 2px solid #fff;
-    }
-    
+    .panel { background: var(--white); border-radius: 20px; padding: 18px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); margin-bottom: 15px; border: 2px solid #fff; }
     .input-group { display: flex; gap: 10px; margin-top: 10px; }
-    input[type="password"] { 
-        flex: 1; 
-        padding: 12px; 
-        border: 2px solid var(--pink-light); 
-        border-radius: 12px; 
-        outline: none; 
-        font-size: 14px;
-        color: var(--text);
-    }
+    input[type="password"] { flex: 1; padding: 12px; border: 2px solid var(--pink-light); border-radius: 12px; outline: none; font-size: 14px; color: var(--text); }
     input[type="password"]:focus { border-color: var(--pink); }
-    
-    button { 
-        background: linear-gradient(135deg, var(--pink) 0%, var(--purple) 100%); 
-        color: white; 
-        border: none; 
-        padding: 12px 20px; 
-        border-radius: 12px; 
-        font-weight: bold; 
-        font-size: 14px;
-        transition: 0.2s; 
-        box-shadow: 0 4px 10px rgba(161, 140, 209, 0.3);
-    }
+    button { background: linear-gradient(135deg, var(--pink) 0%, var(--purple) 100%); color: white; border: none; padding: 12px 20px; border-radius: 12px; font-weight: bold; font-size: 14px; transition: 0.2s; box-shadow: 0 4px 10px rgba(161, 140, 209, 0.3); }
     button:active { transform: scale(0.95); }
-    
-    .drop-zone { 
-        border: 2px dashed var(--pink-light); 
-        border-radius: 20px; 
-        padding: 30px 15px; 
-        text-align: center; 
-        background: #fffafb;
-    }
+    .drop-zone { border: 2px dashed var(--pink-light); border-radius: 20px; padding: 30px 15px; text-align: center; background: #fffafb; }
     .drop-zone p { margin-bottom: 10px; color: var(--pink); font-weight: bold; }
     .drop-zone span { font-size: 12px; color: #999; }
-    
     .toolbar { display: flex; justify-content: space-between; align-items: center; margin: 20px 0 10px; padding: 0 5px; }
     .toolbar h2 { font-size: 16px; color: var(--purple); }
     .toolbar button { padding: 8px 15px; font-size: 12px; }
-    
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
-    
-    .card { 
-        background: var(--white); 
-        border-radius: 16px; 
-        overflow: hidden; 
-        box-shadow: 0 4px 12px rgba(0,0,0,0.05); 
-        display: flex; 
-        flex-direction: column; 
-        border: 1px solid #fce7f3;
-    }
+    .card { background: var(--white); border-radius: 16px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.05); display: flex; flex-direction: column; border: 1px solid #fce7f3; }
     .preview { height: 120px; background: #fdf6f9; display: flex; align-items: center; justify-content: center; overflow: hidden; }
     .preview img { width: 100%; height: 100%; object-fit: cover; }
+    .preview video { width: 100%; height: 100%; object-fit: contain; }
     .preview audio { width: 90%; }
-    
     .info { padding: 10px; display: flex; flex-direction: column; gap: 6px; }
     .filename { font-size: 12px; font-weight: bold; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .link-input { width: 100%; padding: 6px; font-size: 11px; border: 1px solid #fce7f3; border-radius: 8px; color: #888; background: #fdf6f9; }
     .actions { display: flex; gap: 5px; margin-top: 2px; }
     .actions button { flex: 1; padding: 6px; font-size: 11px; border-radius: 8px; box-shadow: none; }
     .btn-danger { background: #ff6b6b; }
-    
-    .toast { 
-        position: fixed; bottom: 40px; left: 50%; transform: translateX(-50%) translateY(20px); 
-        background: rgba(255, 154, 158, 0.95); color: white; padding: 10px 20px; 
-        border-radius: 20px; font-size: 14px; font-weight: bold; opacity: 0; transition: 0.3s; pointer-events: none; z-index: 1000;
-        box-shadow: 0 4px 15px rgba(255, 154, 158, 0.4);
-    }
+    .toast { position: fixed; bottom: 40px; left: 50%; transform: translateX(-50%) translateY(20px); background: rgba(255, 154, 158, 0.95); color: white; padding: 10px 20px; border-radius: 20px; font-size: 14px; font-weight: bold; opacity: 0; transition: 0.3s; pointer-events: none; z-index: 1000; box-shadow: 0 4px 15px rgba(255, 154, 158, 0.4); }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
 </head>
@@ -132,8 +66,8 @@
         <div class="drop-zone" onclick="document.getElementById('fileInput').click()">
             <div style="font-size: 30px; margin-bottom: 5px;">☁️</div>
             <p>点我选图，或者拖进来</p>
-            <span>支持图片 & 音频</span>
-            <input type="file" id="fileInput" multiple accept="image/*,audio/*" style="display: none;" onchange="handleFiles(this.files)">
+            <span>支持图片、音频 & 视频</span>
+            <input type="file" id="fileInput" multiple accept="image/*,audio/*,video/*" style="display: none;" onchange="handleFiles(this.files)">
         </div>
     </div>
 
@@ -146,12 +80,10 @@
 <div id="toast" class="toast"></div>
 
 <script>
-    // ========== 你的配置 ==========
     const GITHUB_USER = 'Lnyc1634';
     const GITHUB_REPO = 'zcx';
     const GITHUB_BRANCH = 'main';
     const BASE_URL = `https://${GITHUB_USER}.github.io/${GITHUB_REPO}/`;
-    // ==============================
 
     let token = localStorage.getItem('gh_token') || '';
     if (token) document.getElementById('tokenInput').value = token;
@@ -193,16 +125,13 @@
                     const data = await getRes.json();
                     sha = data.sha;
                 }
-
                 const body = { message: `上传了 ${file.name}`, content: base64Data, branch: GITHUB_BRANCH };
                 if (sha) body.sha = sha;
-
                 const res = await fetch(url, {
                     method: 'PUT',
                     headers: { 'Authorization': `token ${token}`, 'Content-Type': 'application/json' },
                     body: JSON.stringify(body)
                 });
-
                 if (res.ok) showToast(`${file.name} 传好啦！`);
                 else {
                     const err = await res.json();
@@ -228,7 +157,7 @@
             if (!res.ok) throw new Error('获取失败，请检查 Token 权限');
             const data = await res.json();
             
-            // 过滤掉网页文件和说明文件，只显示图/音
+            // 过滤掉网页文件和说明文件
             const files = data.filter(item => item.type === 'file' && item.name !== 'index.html' && item.name !== 'README.md' && !item.name.startsWith('.'));
             const gallery = document.getElementById('gallery');
             gallery.innerHTML = '';
@@ -241,6 +170,7 @@
             files.forEach(file => {
                 const isImg = /\.(jpg|jpeg|png|gif|webp|svg|bmp|ico)$/i.test(file.name);
                 const isAudio = /\.(mp3|wav|m4a|ogg|flac|aac)$/i.test(file.name);
+                const isVideo = /\.(mp4|webm|mov)$/i.test(file.name);
                 const rawUrl = file.download_url;
                 const displayUrl = BASE_URL + file.name;
                 
@@ -250,6 +180,7 @@
                 let previewHtml = '';
                 if (isImg) previewHtml = `<img src="${rawUrl}" loading="lazy">`;
                 else if (isAudio) previewHtml = `<audio controls src="${rawUrl}"></audio>`;
+                else if (isVideo) previewHtml = `<video controls src="${rawUrl}"></video>`;
                 else previewHtml = `<span style="font-size:30px;">📄</span>`;
 
                 card.innerHTML = `
@@ -294,7 +225,8 @@
             showToast('删除出错了');
         }
     }
-
+    
+    // 加载时自动拉取图库
     if (token) loadGallery();
 </script>
 </body>
