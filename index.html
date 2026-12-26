@@ -5,52 +5,66 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>喵喵图床 🐾</title>
 <style>
-    :root {
-        --pink: #ff9a9e;
-        --pink-light: #fecfef;
-        --purple: #a18cd1;
-        --text: #5a4b5c;
-        --bg: #fdf6f9;
-        --white: #ffffff;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "PingFang SC", "Microsoft YaHei", sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 30px; -webkit-tap-highlight-color: transparent; }
-    header { background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%); padding: 25px 20px; text-align: center; border-radius: 0 0 30px 30px; box-shadow: 0 6px 20px rgba(255, 154, 158, 0.3); color: #fff; }
-    header h1 { font-size: 24px; margin-bottom: 5px; text-shadow: 1px 1px 2px rgba(0,0,0,0.1); }
-    header p { font-size: 13px; opacity: 0.9; }
-    .container { padding: 15px; max-width: 600px; margin: 0 auto; }
-    .panel { background: var(--white); border-radius: 20px; padding: 18px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); margin-bottom: 15px; border: 2px solid #fff; }
-    .input-group { display: flex; gap: 10px; margin-top: 10px; }
-    input[type="password"] { flex: 1; padding: 12px; border: 2px solid var(--pink-light); border-radius: 12px; outline: none; font-size: 14px; color: var(--text); }
-    input[type="password"]:focus { border-color: var(--pink); }
-    button { background: linear-gradient(135deg, var(--pink) 0%, var(--purple) 100%); color: white; border: none; padding: 12px 20px; border-radius: 12px; font-weight: bold; font-size: 14px; transition: 0.2s; box-shadow: 0 4px 10px rgba(161, 140, 209, 0.3); }
-    button:active { transform: scale(0.95); }
-    .drop-zone { border: 2px dashed var(--pink-light); border-radius: 20px; padding: 30px 15px; text-align: center; background: #fffafb; }
-    .drop-zone p { margin-bottom: 10px; color: var(--pink); font-weight: bold; }
-    .drop-zone span { font-size: 12px; color: #999; }
-    .toolbar { display: flex; justify-content: space-between; align-items: center; margin: 20px 0 10px; padding: 0 5px; }
-    .toolbar h2 { font-size: 16px; color: var(--purple); }
-    .toolbar button { padding: 8px 15px; font-size: 12px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
-    .card { background: var(--white); border-radius: 16px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.05); display: flex; flex-direction: column; border: 1px solid #fce7f3; }
-    .preview { height: 120px; background: #fdf6f9; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-    .preview img { width: 100%; height: 100%; object-fit: cover; }
-    .preview video { width: 100%; height: 100%; object-fit: contain; }
-    .preview audio { width: 90%; }
-    .info { padding: 10px; display: flex; flex-direction: column; gap: 6px; }
-    .filename { font-size: 12px; font-weight: bold; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .link-input { width: 100%; padding: 6px; font-size: 11px; border: 1px solid #fce7f3; border-radius: 8px; color: #888; background: #fdf6f9; }
-    .actions { display: flex; gap: 5px; margin-top: 2px; }
-    .actions button { flex: 1; padding: 6px; font-size: 11px; border-radius: 8px; box-shadow: none; }
-    .btn-danger { background: #ff6b6b; }
-    .toast { position: fixed; bottom: 40px; left: 50%; transform: translateX(-50%) translateY(20px); background: rgba(255, 154, 158, 0.95); color: white; padding: 10px 20px; border-radius: 20px; font-size: 14px; font-weight: bold; opacity: 0; transition: 0.3s; pointer-events: none; z-index: 1000; box-shadow: 0 4px 15px rgba(255, 154, 158, 0.4); }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+:root {
+    --pink: #ff9a9e;
+    --pink-light: #fecfef;
+    --purple: #a18cd1;
+    --text: #5a4b5c;
+    --bg: #fdf6f9;
+    --white: #ffffff;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: "PingFang SC", "Microsoft YaHei", sans-serif; }
+body { background: var(--bg); color: var(--text); padding-bottom: 30px; -webkit-tap-highlight-color: transparent; }
+header { background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%); padding: 25px 20px; text-align: center; border-radius: 0 0 30px 30px; box-shadow: 0 6px 20px rgba(255, 154, 158, 0.3); color: #fff; }
+header h1 { font-size: 24px; margin-bottom: 5px; text-shadow: 1px 1px 2px rgba(0,0,0,0.1); }
+header p { font-size: 13px; opacity: 0.9; }
+.container { padding: 15px; max-width: 600px; margin: 0 auto; }
+.panel { background: var(--white); border-radius: 20px; padding: 18px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); margin-bottom: 15px; border: 2px solid #fff; }
+.input-group { display: flex; gap: 10px; margin-top: 10px; }
+input[type="password"] { flex: 1; padding: 12px; border: 2px solid var(--pink-light); border-radius: 12px; outline: none; font-size: 14px; color: var(--text); }
+input[type="password"]:focus { border-color: var(--pink); }
+button { background: linear-gradient(135deg, var(--pink) 0%, var(--purple) 100%); color: white; border: none; padding: 12px 20px; border-radius: 12px; font-weight: bold; font-size: 14px; transition: 0.2s; box-shadow: 0 4px 10px rgba(161, 140, 209, 0.3); }
+button:active { transform: scale(0.95); }
+.drop-zone { border: 2px dashed var(--pink-light); border-radius: 20px; padding: 30px 15px; text-align: center; background: #fffafb; transition: 0.2s; cursor: pointer; }
+.drop-zone.dragging { border-color: var(--pink); background: #fff0f5; transform: scale(0.99); }
+.drop-zone p { margin-bottom: 10px; color: var(--pink); font-weight: bold; }
+.drop-zone span { font-size: 12px; color: #999; }
+.toolbar { display: flex; justify-content: space-between; align-items: center; margin: 20px 0 10px; padding: 0 5px; }
+.toolbar h2 { font-size: 16px; color: var(--purple); }
+.toolbar button { padding: 8px 15px; font-size: 12px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.card { background: var(--white); border-radius: 16px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.05); display: flex; flex-direction: column; border: 1px solid #fce7f3; }
+.preview { height: 120px; background: #fdf6f9; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.preview img { width: 100%; height: 100%; object-fit: cover; }
+.preview video { width: 100%; height: 100%; object-fit: contain; }
+.preview audio { width: 90%; }
+.info { padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+.filename { font-size: 12px; font-weight: bold; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.link-input { width: 100%; padding: 6px; font-size: 11px; border: 1px solid #fce7f3; border-radius: 8px; color: #888; background: #fdf6f9; }
+.actions { display: flex; gap: 5px; margin-top: 2px; }
+.actions button { flex: 1; padding: 6px; font-size: 11px; border-radius: 8px; box-shadow: none; }
+.btn-danger { background: #ff6b6b; }
+.progress-wrap { margin-top: 14px; display: none; }
+.progress-wrap.show { display: block; }
+.progress-info { display: flex; justify-content: space-between; font-size: 12px; color: var(--purple); font-weight: bold; margin-bottom: 6px; }
+.progress-track { height: 8px; background: #fdf6f9; border-radius: 4px; overflow: hidden; }
+.progress-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--pink), var(--purple)); border-radius: 4px; transition: width 0.3s; }
+.upload-list { margin-top: 10px; max-height: 200px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; }
+.upload-item { display: flex; justify-content: space-between; align-items: center; font-size: 11px; padding: 5px 8px; background: #fffafb; border-radius: 8px; }
+.upload-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.upload-state { margin-left: 8px; font-weight: bold; flex-shrink: 0; }
+.state-pending { color: #bbb; }
+.state-uploading { color: var(--purple); }
+.state-done { color: #4caf50; }
+.state-error { color: #ff6b6b; }
+.toast { position: fixed; bottom: 40px; left: 50%; transform: translateX(-50%) translateY(20px); background: rgba(255, 154, 158, 0.95); color: white; padding: 10px 20px; border-radius: 20px; font-size: 14px; font-weight: bold; opacity: 0; transition: 0.3s; pointer-events: none; z-index: 1000; box-shadow: 0 4px 15px rgba(255, 154, 158, 0.4); max-width: 85%; text-align: center; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
 </head>
 <body>
 <header>
     <h1>🐱 喵喵图床</h1>
-    <p>你的专属可爱小仓库</p>
+    <p>你的专属可爱小仓库 · 支持批量上传</p>
 </header>
 
 <div class="container">
@@ -63,11 +77,19 @@
     </div>
 
     <div class="panel" style="padding: 10px;">
-        <div class="drop-zone" onclick="document.getElementById('fileInput').click()">
+        <div class="drop-zone" id="dropZone">
             <div style="font-size: 30px; margin-bottom: 5px;">☁️</div>
-            <p>点我选图，或者拖进来</p>
-            <span>支持图片、音频 & 视频</span>
-            <input type="file" id="fileInput" multiple accept="image/*,audio/*,video/*" style="display: none;" onchange="handleFiles(this.files)">
+            <p>点我选文件，或者拖进来</p>
+            <span>批量上传：图片 / 音频 / 视频</span>
+            <input type="file" id="fileInput" multiple accept="image/*,audio/*,video/*" style="display: none;">
+        </div>
+        <div class="progress-wrap" id="progressWrap">
+            <div class="progress-info">
+                <span id="progressText">准备中...</span>
+                <span id="progressCount">0 / 0</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+            <div class="upload-list" id="uploadList"></div>
         </div>
     </div>
 
@@ -80,154 +102,325 @@
 <div id="toast" class="toast"></div>
 
 <script>
-    const GITHUB_USER = 'Lnyc1634';
-    const GITHUB_REPO = 'zcx';
-    const GITHUB_BRANCH = 'main';
-    const BASE_URL = `https://${GITHUB_USER}.github.io/${GITHUB_REPO}/`;
+const GITHUB_USER = 'Lnyc1634';
+const GITHUB_REPO = 'zcx';
+const GITHUB_BRANCH = 'main';
+const BASE_URL = `https://${GITHUB_USER}.github.io/${GITHUB_REPO}/`;
+const API = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}`;
+const BLOB_CONCURRENCY = 4;      // 同时上传 4 个文件
+const MAX_FILE_SIZE = 25 * 1024 * 1024;
 
-    let token = localStorage.getItem('gh_token') || '';
-    if (token) document.getElementById('tokenInput').value = token;
+let token = localStorage.getItem('gh_token') || '';
+const tokenInput = document.getElementById('tokenInput');
+if (token) tokenInput.value = token;
+let isUploading = false;
 
-    function showToast(msg) {
-        const toast = document.getElementById('toast');
-        toast.textContent = msg;
-        toast.classList.add('show');
-        setTimeout(() => toast.classList.remove('show'), 2500);
-    }
+function authHeaders(json) {
+    const h = { 'Authorization': `token ${token}` };
+    if (json) h['Content-Type'] = 'application/json';
+    return h;
+}
 
-    function saveToken() {
-        const val = document.getElementById('tokenInput').value.trim();
-        if (!val) return showToast('钥匙不能为空哦~');
-        token = val;
-        localStorage.setItem('gh_token', token);
-        showToast('钥匙保存成功！');
-        loadGallery();
-    }
+function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
 
-    async function handleFiles(files) {
-        if (!token) return showToast('请先在上面输入钥匙！');
-        for (let file of files) {
-            await uploadFile(file);
-        }
-        loadGallery();
-    }
+function showToast(msg, isError) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.style.background = isError ? 'rgba(255, 107, 107, 0.95)' : 'rgba(255, 154, 158, 0.95)';
+    toast.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => toast.classList.remove('show'), 2800);
+}
 
-    async function uploadFile(file) {
-        showToast(`正在努力上传: ${file.name}...`);
+function saveToken() {
+    const val = tokenInput.value.trim();
+    if (!val) return showToast('钥匙不能为空哦~', true);
+    token = val;
+    localStorage.setItem('gh_token', token);
+    showToast('钥匙保存成功！');
+    loadGallery();
+}
+
+/* ---------- 选择 / 拖拽 ---------- */
+const dropZone = document.getElementById('dropZone');
+const fileInput = document.getElementById('fileInput');
+dropZone.addEventListener('click', () => fileInput.click());
+fileInput.addEventListener('change', (e) => {
+    handleFiles(e.target.files);
+    e.target.value = '';
+});
+['dragenter', 'dragover'].forEach(ev => dropZone.addEventListener(ev, e => {
+    e.preventDefault(); e.stopPropagation();
+    dropZone.classList.add('dragging');
+}));
+['dragleave', 'drop'].forEach(ev => dropZone.addEventListener(ev, e => {
+    e.preventDefault(); e.stopPropagation();
+    dropZone.classList.remove('dragging');
+}));
+dropZone.addEventListener('drop', e => {
+    if (e.dataTransfer && e.dataTransfer.files.length) handleFiles(e.dataTransfer.files);
+});
+
+/* ---------- 进度 UI ---------- */
+function renderQueue(state) {
+    const list = document.getElementById('uploadList');
+    list.innerHTML = '';
+    state.forEach(s => {
+        const item = document.createElement('div');
+        item.className = 'upload-item';
+        let text = '等待中', cls = 'state-pending';
+        if (s.status === 'uploading') { text = '上传中...'; cls = 'state-uploading'; }
+        else if (s.status === 'done') { text = '✓ 完成'; cls = 'state-done'; }
+        else if (s.status === 'error') { text = '✗ ' + (s.error || '失败'); cls = 'state-error'; }
+        item.innerHTML = `<span class="upload-name">${escapeHtml(s.file.name)}</span><span class="upload-state ${cls}">${escapeHtml(text)}</span>`;
+        list.appendChild(item);
+    });
+}
+
+function updateProgress(done, total, text) {
+    if (text) document.getElementById('progressText').textContent = text;
+    document.getElementById('progressCount').textContent = `${done} / ${total}`;
+    document.getElementById('progressFill').style.width = total ? `${(done / total) * 100}%` : '0%';
+}
+
+/* ---------- 读取文件为 base64 ---------- */
+function readAsBase64(file) {
+    return new Promise((resolve, reject) => {
         const reader = new FileReader();
-        reader.onload = async (e) => {
-            const base64Data = e.target.result.split(',')[1];
-            const url = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${file.name}`;
-            try {
-                let sha = null;
-                const getRes = await fetch(url, { headers: { 'Authorization': `token ${token}` } });
-                if (getRes.ok) {
-                    const data = await getRes.json();
-                    sha = data.sha;
-                }
-                const body = { message: `上传了 ${file.name}`, content: base64Data, branch: GITHUB_BRANCH };
-                if (sha) body.sha = sha;
-                const res = await fetch(url, {
-                    method: 'PUT',
-                    headers: { 'Authorization': `token ${token}`, 'Content-Type': 'application/json' },
-                    body: JSON.stringify(body)
-                });
-                if (res.ok) showToast(`${file.name} 传好啦！`);
-                else {
-                    const err = await res.json();
-                    showToast(`失败了: ${err.message}`);
-                }
-            } catch (err) {
-                showToast('网络错误或钥匙不对哦~');
-            }
+        reader.onload = () => {
+            const r = reader.result;
+            resolve(r.slice(r.indexOf(',') + 1));
         };
+        reader.onerror = () => reject(new Error('读取文件失败'));
         reader.readAsDataURL(file);
+    });
+}
+
+/* ---------- 批量上传主流程 ---------- */
+async function handleFiles(fileList) {
+    if (isUploading) return showToast('正在上传中，稍等一下~', true);
+    if (!token) return showToast('请先在上面输入钥匙！', true);
+
+    let files = Array.from(fileList).filter(f => f.name !== 'index.html' && f.name !== 'README.md' && !f.name.startsWith('.'));
+    if (!files.length) return;
+
+    const tooBig = files.filter(f => f.size > MAX_FILE_SIZE);
+    if (tooBig.length) {
+        showToast(`${tooBig[0].name} 超过 25MB，已跳过`, true);
+        files = files.filter(f => f.size <= MAX_FILE_SIZE);
+        if (!files.length) return;
     }
 
-    async function loadGallery() {
-        if (!token) {
-            document.getElementById('gallery').innerHTML = '<p style="color:#999; grid-column: 1/-1; text-align:center; font-size:13px;">输入钥匙后就能看到图库啦~</p>';
+    const state = files.map(f => ({ file: f, status: 'pending', error: null, sha: null }));
+    const wrap = document.getElementById('progressWrap');
+    wrap.classList.add('show');
+    renderQueue(state);
+    updateProgress(0, files.length, '正在读取仓库信息...');
+
+    isUploading = true;
+    try {
+        await uploadBatch(state);
+        const ok = state.filter(s => s.status === 'done').length;
+        const fail = state.filter(s => s.status === 'error').length;
+        if (fail === 0) showToast(`全部 ${ok} 个文件上传成功！🎉`);
+        else if (ok === 0) showToast('全部上传失败，看看红色提示~', true);
+        else showToast(`成功 ${ok} 个，失败 ${fail} 个`, true);
+    } catch (e) {
+        showToast(e.message || '上传失败', true);
+    }
+    isUploading = false;
+
+    loadGallery();
+    setTimeout(() => {
+        if (state.every(s => s.status === 'done')) wrap.classList.remove('show');
+    }, 4000);
+}
+
+async function uploadBatch(state) {
+    const total = state.length;
+
+    // 1. 拿当前分支最新 commit
+    const refRes = await fetch(`${API}/git/ref/heads/${GITHUB_BRANCH}`, { headers: authHeaders() });
+    if (!refRes.ok) {
+        if (refRes.status === 401) throw new Error('Token 不对或过期了');
+        if (refRes.status === 404) throw new Error('找不到仓库或分支');
+        throw new Error('获取仓库信息失败');
+    }
+    const baseCommitSha = (await refRes.json()).object.sha;
+
+    // 2. 拿 commit 对应的 tree
+    const commitRes = await fetch(`${API}/git/commits/${baseCommitSha}`, { headers: authHeaders() });
+    if (!commitRes.ok) throw new Error('获取最新提交失败');
+    const baseTreeSha = (await commitRes.json()).tree.sha;
+
+    // 3. 并发创建 blob（真正的并发上传）
+    let next = 0, finished = 0;
+    updateProgress(0, total, '正在上传文件...');
+    const run = async () => {
+        while (next < total) {
+            const i = next++;
+            const s = state[i];
+            s.status = 'uploading';
+            renderQueue(state);
+            try {
+                const base64 = await readAsBase64(s.file);
+                const res = await fetch(`${API}/git/blobs`, {
+                    method: 'POST',
+                    headers: authHeaders(true),
+                    body: JSON.stringify({ content: base64, encoding: 'base64' })
+                });
+                if (!res.ok) {
+                    const err = await res.json().catch(() => ({}));
+                    throw new Error(err.message || `HTTP ${res.status}`);
+                }
+                s.sha = (await res.json()).sha;
+                s.status = 'done';
+            } catch (e) {
+                s.status = 'error';
+                s.error = e.message || '上传失败';
+            }
+            finished++;
+            updateProgress(finished, total, '正在上传文件...');
+            renderQueue(state);
+        }
+    };
+    await Promise.all(Array.from({ length: Math.min(BLOB_CONCURRENCY, total) }, run));
+
+    const okItems = state.filter(s => s.status === 'done');
+    if (!okItems.length) throw new Error('没有文件上传成功');
+
+    // 4. 创建新 tree
+    updateProgress(total, total, '正在整理文件...');
+    const treeItems = okItems.map(s => ({
+        path: s.file.name,
+        mode: '100644',
+        type: 'blob',
+        sha: s.sha
+    }));
+    const treeRes = await fetch(`${API}/git/trees`, {
+        method: 'POST',
+        headers: authHeaders(true),
+        body: JSON.stringify({ base_tree: baseTreeSha, tree: treeItems })
+    });
+    if (!treeRes.ok) throw new Error('整理文件失败');
+    const treeData = await treeRes.json();
+
+    // 5. 创建新 commit
+    updateProgress(total, total, '正在保存提交...');
+    const commitCreateRes = await fetch(`${API}/git/commits`, {
+        method: 'POST',
+        headers: authHeaders(true),
+        body: JSON.stringify({
+            message: `批量上传 ${treeItems.length} 个文件 (${new Date().toLocaleString('zh-CN')})`,
+            tree: treeData.sha,
+            parents: [baseCommitSha]
+        })
+    });
+    if (!commitCreateRes.ok) throw new Error('保存提交失败');
+    const newCommit = await commitCreateRes.json();
+
+    // 6. 更新分支
+    const refUpdateRes = await fetch(`${API}/git/refs/heads/${GITHUB_BRANCH}`, {
+        method: 'PATCH',
+        headers: authHeaders(true),
+        body: JSON.stringify({ sha: newCommit.sha, force: false })
+    });
+    if (!refUpdateRes.ok) throw new Error('更新分支失败');
+
+    updateProgress(total, total, '上传完成！');
+}
+
+/* ---------- 图库 ---------- */
+async function loadGallery() {
+    const gallery = document.getElementById('gallery');
+    if (!token) {
+        gallery.innerHTML = '<p style="color:#999; grid-column: 1/-1; text-align:center; font-size:13px;">输入钥匙后就能看到图库啦~</p>';
+        return;
+    }
+    gallery.innerHTML = '<p style="color:#999; grid-column: 1/-1; text-align:center; font-size:13px;">正在加载中...</p>';
+    try {
+        const res = await fetch(`${API}/contents/?ref=${GITHUB_BRANCH}`, { headers: authHeaders() });
+        if (!res.ok) throw new Error('获取失败，请检查 Token 权限');
+        const data = await res.json();
+        const files = data.filter(item => item.type === 'file' && item.name !== 'index.html' && item.name !== 'README.md' && !item.name.startsWith('.'));
+        gallery.innerHTML = '';
+        if (!files.length) {
+            gallery.innerHTML = '<p style="color:#999; grid-column: 1/-1; text-align:center; font-size:13px;">空空如也，快去传点图吧~</p>';
             return;
         }
-        document.getElementById('gallery').innerHTML = '<p style="color:#999; grid-column: 1/-1; text-align:center; font-size:13px;">正在加载中...</p>';
-        try {
-            const res = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/?ref=${GITHUB_BRANCH}`, {
-                headers: { 'Authorization': `token ${token}` }
-            });
-            if (!res.ok) throw new Error('获取失败，请检查 Token 权限');
-            const data = await res.json();
-            
-            // 过滤掉网页文件和说明文件
-            const files = data.filter(item => item.type === 'file' && item.name !== 'index.html' && item.name !== 'README.md' && !item.name.startsWith('.'));
-            const gallery = document.getElementById('gallery');
-            gallery.innerHTML = '';
+        files.forEach(file => {
+            const isImg = /\.(jpg|jpeg|png|gif|webp|svg|bmp|ico)$/i.test(file.name);
+            const isAudio = /\.(mp3|wav|m4a|ogg|flac|aac)$/i.test(file.name);
+            const isVideo = /\.(mp4|webm|mov)$/i.test(file.name);
+            const rawUrl = file.download_url;
+            const displayUrl = BASE_URL + encodeURIComponent(file.name);
 
-            if (files.length === 0) {
-                gallery.innerHTML = '<p style="color:#999; grid-column: 1/-1; text-align:center; font-size:13px;">空空如也，快去传点图吧~</p>';
-                return;
-            }
+            const card = document.createElement('div');
+            card.className = 'card';
+            let previewHtml = '';
+            if (isImg) previewHtml = `<img src="${rawUrl}" loading="lazy">`;
+            else if (isAudio) previewHtml = `<audio controls src="${rawUrl}"></audio>`;
+            else if (isVideo) previewHtml = `<video controls src="${rawUrl}"></video>`;
+            else previewHtml = `<span style="font-size:30px;">📄</span>`;
 
-            files.forEach(file => {
-                const isImg = /\.(jpg|jpeg|png|gif|webp|svg|bmp|ico)$/i.test(file.name);
-                const isAudio = /\.(mp3|wav|m4a|ogg|flac|aac)$/i.test(file.name);
-                const isVideo = /\.(mp4|webm|mov)$/i.test(file.name);
-                const rawUrl = file.download_url;
-                const displayUrl = BASE_URL + file.name;
-                
-                const card = document.createElement('div');
-                card.className = 'card';
-                
-                let previewHtml = '';
-                if (isImg) previewHtml = `<img src="${rawUrl}" loading="lazy">`;
-                else if (isAudio) previewHtml = `<audio controls src="${rawUrl}"></audio>`;
-                else if (isVideo) previewHtml = `<video controls src="${rawUrl}"></video>`;
-                else previewHtml = `<span style="font-size:30px;">📄</span>`;
-
-                card.innerHTML = `
-                    <div class="preview">${previewHtml}</div>
-                    <div class="info">
-                        <div class="filename" title="${file.name}">${file.name}</div>
-                        <input type="text" class="link-input" value="${displayUrl}" readonly onclick="this.select()">
-                        <div class="actions">
-                            <button onclick="copyText('${displayUrl}')">复制</button>
-                            <button class="btn-danger" onclick="deleteFile('${file.name}', '${file.sha}')">删除</button>
-                        </div>
+            card.innerHTML = `
+                <div class="preview">${previewHtml}</div>
+                <div class="info">
+                    <div class="filename" title="${escapeHtml(file.name)}">${escapeHtml(file.name)}</div>
+                    <input type="text" class="link-input" value="${escapeHtml(displayUrl)}" readonly>
+                    <div class="actions">
+                        <button class="btn-copy">复制</button>
+                        <button class="btn-danger">删除</button>
                     </div>
-                `;
-                gallery.appendChild(card);
-            });
-        } catch (err) {
-            document.getElementById('gallery').innerHTML = `<p style="color:#ff6b6b; grid-column: 1/-1; text-align:center; font-size:13px;">${err.message}</p>`;
-        }
+                </div>
+            `;
+            card.querySelector('.btn-copy').addEventListener('click', () => copyText(displayUrl));
+            card.querySelector('.btn-danger').addEventListener('click', () => deleteFile(file.name, file.sha));
+            card.querySelector('.link-input').addEventListener('click', function () { this.select(); });
+            gallery.appendChild(card);
+        });
+    } catch (err) {
+        gallery.innerHTML = `<p style="color:#ff6b6b; grid-column: 1/-1; text-align:center; font-size:13px;">${escapeHtml(err.message)}</p>`;
     }
+}
 
-    function copyText(text) {
-        navigator.clipboard.writeText(text).then(() => showToast('复制成功啦🐾')).catch(() => showToast('复制失败'));
-    }
+function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('复制成功啦🐾')).catch(() => fallbackCopy(text));
+    } else fallbackCopy(text);
+}
+function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); showToast('复制成功啦🐾'); }
+    catch { showToast('复制失败', true); }
+    document.body.removeChild(ta);
+}
 
-    async function deleteFile(name, sha) {
-        if (!confirm(`真的不要 ${name} 了吗？`)) return;
-        showToast('正在删除...');
-        try {
-            const res = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${name}`, {
-                method: 'DELETE',
-                headers: { 'Authorization': `token ${token}`, 'Content-Type': 'application/json' },
-                body: JSON.stringify({ message: `删除了 ${name}`, sha: sha, branch: GITHUB_BRANCH })
-            });
-            if (res.ok) {
-                showToast('已经删掉啦');
-                loadGallery();
-            } else {
-                const err = await res.json();
-                showToast(`删除失败: ${err.message}`);
-            }
-        } catch (err) {
-            showToast('删除出错了');
+async function deleteFile(name, sha) {
+    if (!confirm(`真的不要 ${name} 了吗？`)) return;
+    showToast('正在删除...');
+    try {
+        const res = await fetch(`${API}/contents/${encodeURIComponent(name)}`, {
+            method: 'DELETE',
+            headers: authHeaders(true),
+            body: JSON.stringify({ message: `删除了 ${name}`, sha, branch: GITHUB_BRANCH })
+        });
+        if (res.ok) { showToast('已经删掉啦'); loadGallery(); }
+        else {
+            const err = await res.json().catch(() => ({}));
+            showToast(`删除失败: ${err.message || res.status}`, true);
         }
-    }
-    
-    // 加载时自动拉取图库
-    if (token) loadGallery();
+    } catch { showToast('删除出错了', true); }
+}
+
+if (token) loadGallery();
 </script>
 </body>
 </html>
