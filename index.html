@@ -15,6 +15,7 @@
 }
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: "PingFang SC", "Microsoft YaHei", sans-serif; }
 body { background: var(--bg); color: var(--text); padding-bottom: 30px; -webkit-tap-highlight-color: transparent; }
+body.has-batch-bar { padding-bottom: 135px; }
 header { background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%); padding: 25px 20px; text-align: center; border-radius: 0 0 30px 30px; box-shadow: 0 6px 20px rgba(255, 154, 158, 0.3); color: #fff; }
 header h1 { font-size: 24px; margin-bottom: 5px; text-shadow: 1px 1px 2px rgba(0,0,0,0.1); }
 header p { font-size: 13px; opacity: 0.9; }
@@ -57,10 +58,12 @@ button:active { transform: scale(0.95); }
 .lyrics-line { transition: color 0.2s; }
 .lyrics-line.active { color: var(--purple); font-weight: bold; }
 .info { padding: 10px; display: flex; flex-direction: column; gap: 6px; }
-.filename { font-size: 12px; font-weight: bold; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.filename-row { display: flex; align-items: center; gap: 6px; }
+.card-check { width: 16px; height: 16px; accent-color: var(--purple); flex-shrink: 0; }
+.filename { flex: 1; min-width: 0; font-size: 12px; font-weight: bold; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .link-input { width: 100%; padding: 6px; font-size: 11px; border: 1px solid #fce7f3; border-radius: 8px; color: #888; background: #fdf6f9; }
 .actions { display: flex; gap: 5px; margin-top: 2px; }
-.actions button { flex: 1; padding: 6px; font-size: 11px; border-radius: 8px; box-shadow: none; }
+.actions button { flex: 1; padding: 6px 2px; font-size: 11px; border-radius: 8px; box-shadow: none; }
 .btn-danger { background: #ff6b6b; }
 .progress-wrap { margin-top: 14px; display: none; }
 .progress-wrap.show { display: block; }
@@ -76,14 +79,33 @@ button:active { transform: scale(0.95); }
 .state-done { color: #4caf50; }
 .state-skipped { color: #8a7f9a; }
 .state-error { color: #ff6b6b; }
-.toast { position: fixed; bottom: 40px; left: 50%; transform: translateX(-50%) translateY(20px); background: rgba(255, 154, 158, 0.95); color: white; padding: 10px 20px; border-radius: 20px; font-size: 14px; font-weight: bold; opacity: 0; transition: 0.3s; pointer-events: none; z-index: 1000; box-shadow: 0 4px 15px rgba(255, 154, 158, 0.4); max-width: 85%; text-align: center; word-break: break-word; }
+
+.batch-bar { position: fixed; left: 12px; right: 12px; bottom: 12px; background: rgba(255,255,255,0.98); border: 2px solid var(--pink-light); border-radius: 18px; padding: 10px 12px; box-shadow: 0 8px 24px rgba(161,140,209,0.28); z-index: 1050; display: none; flex-direction: column; gap: 8px; }
+.batch-bar.show { display: flex; }
+.batch-top { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: bold; color: var(--purple); }
+.batch-top #batchCount { flex: 1; }
+.batch-top .link-btn { background: none; color: var(--purple); box-shadow: none; padding: 3px 6px; font-size: 12px; }
+.batch-actions { display: flex; gap: 8px; }
+.batch-actions button { flex: 1; padding: 10px 8px; font-size: 13px; }
+
+.modal-mask { position: fixed; inset: 0; background: rgba(90,75,92,0.38); display: none; align-items: center; justify-content: center; z-index: 3000; padding: 20px; }
+.modal-mask.show { display: flex; }
+.modal-card { background: #fff; border-radius: 20px; padding: 18px; width: 100%; max-width: 420px; box-shadow: 0 12px 32px rgba(0,0,0,0.15); display: flex; flex-direction: column; gap: 12px; }
+.modal-row { display: flex; align-items: center; gap: 8px; }
+.modal-row select { flex: 1; padding: 10px; border: 2px solid var(--pink-light); border-radius: 12px; outline: none; font-size: 13px; color: var(--text); background: #fff; min-width: 0; }
+.modal-actions { display: flex; gap: 10px; margin-top: 2px; }
+.modal-actions button { flex: 1; padding: 10px; }
+.btn-cancel { background: #eee; color: #666; box-shadow: none; }
+
+.toast { position: fixed; bottom: 40px; left: 50%; transform: translateX(-50%) translateY(20px); background: rgba(255, 154, 158, 0.95); color: white; padding: 10px 20px; border-radius: 20px; font-size: 14px; font-weight: bold; opacity: 0; transition: 0.3s; pointer-events: none; z-index: 2000; box-shadow: 0 4px 15px rgba(255, 154, 158, 0.4); max-width: 85%; text-align: center; word-break: break-word; }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+body.has-batch-bar .toast { bottom: 135px; }
 </style>
 </head>
 <body>
 <header>
     <h1>🐱 喵喵图床</h1>
-    <p>批量上传 · 文件夹分类 · 自动去重 · MP3内嵌歌词</p>
+    <p>批量上传 · 文件夹分类 · 自动去重 · 批量移动删除</p>
 </header>
 
 <div class="container">
@@ -136,6 +158,38 @@ button:active { transform: scale(0.95); }
     </div>
     <div id="gallery"></div>
 </div>
+
+<div class="batch-bar" id="batchBar">
+    <div class="batch-top">
+        <span id="batchCount">已选 0 项</span>
+        <button class="link-btn" id="selectAllBtn">全选</button>
+        <button class="link-btn" id="clearSelectBtn">清空</button>
+    </div>
+    <div class="batch-actions">
+        <button id="batchMoveBtn">📁 移动到</button>
+        <button class="btn-danger" id="batchDeleteBtn">🗑 删除所选</button>
+    </div>
+</div>
+
+<div class="modal-mask" id="moveModal">
+    <div class="modal-card">
+        <h3 id="moveModalTitle" style="font-size: 16px; color: var(--purple);">移动到文件夹</h3>
+        <div class="modal-row">
+            <span class="folder-label">目标位置</span>
+            <select id="moveFolderSelect">
+                <option value="__auto__">✨ 按类型自动分类</option>
+                <option value="__root__">🏠 根目录</option>
+                <option value="__custom__">✏️ 新建/自定义文件夹...</option>
+            </select>
+        </div>
+        <input type="text" id="moveCustomInput" class="custom-folder-input" style="display:none" placeholder="输入文件夹名，如 旅行/2024（留空=根目录）">
+        <div class="modal-actions">
+            <button class="btn-cancel" id="moveCancelBtn">取消</button>
+            <button id="moveConfirmBtn">确认移动</button>
+        </div>
+    </div>
+</div>
+
 <div id="toast" class="toast"></div>
 
 <script>
@@ -154,6 +208,13 @@ const tokenInput = document.getElementById('tokenInput');
 if (token) tokenInput.value = token;
 let isUploading = false;
 let collapseState = {};
+
+let repoBlobMap = new Map();
+let lrcMap = {};
+let knownDirs = new Set();
+let allGalleryPaths = [];
+let selectedPaths = new Set();
+let moveTargetPaths = [];
 
 const folderSelect = document.getElementById('folderSelect');
 const customFolderInput = document.getElementById('customFolderInput');
@@ -230,7 +291,7 @@ function getTargetFolder() {
     return { auto: false, folder: sanitizeFolder(val) };
 }
 
-/* ---------- 大文件并发限制（大文件最多同时 2 个） ---------- */
+/* ---------- 大文件并发限制 ---------- */
 let bigActive = 0;
 const bigQueue = [];
 function acquireBig() {
@@ -283,7 +344,6 @@ async function fetchLrcText(url) {
     return text.replace(/^\uFEFF/, '');
 }
 
-/* ---------- git blob SHA1 ---------- */
 async function gitBlobSha(bytes) {
     if (!crypto || !crypto.subtle || !crypto.subtle.digest) return null;
     try {
@@ -442,7 +502,7 @@ async function fetchRepoTree() {
     return res.json();
 }
 
-/* ---------- blob 上传（带重试） ---------- */
+/* ---------- blob 上传 ---------- */
 async function createBlob(base64) {
     let lastMsg = '';
     for (let attempt = 1; attempt <= 3; attempt++) {
@@ -462,6 +522,68 @@ async function createBlob(base64) {
         throw new Error(lastMsg);
     }
     throw new Error(lastMsg || '上传失败');
+}
+
+/* ---------- 通用 Tree 操作（移动/删除），冲突自动重试 ---------- */
+async function applyTreeOps(ops, message) {
+    let lastErr = '';
+    for (let attempt = 1; attempt <= MAX_REF_RETRY; attempt++) {
+        const refRes = await fetch(`${API}/git/ref/heads/${GITHUB_BRANCH}`, { headers: authHeaders() });
+        if (!refRes.ok) {
+            if (refRes.status === 401) throw new Error('Token 不对或过期了');
+            if (refRes.status === 404) throw new Error('找不到仓库或分支');
+            throw new Error(`获取分支失败 (${refRes.status})`);
+        }
+        const baseCommitSha = (await refRes.json()).object.sha;
+
+        const commitRes = await fetch(`${API}/git/commits/${baseCommitSha}`, { headers: authHeaders() });
+        if (!commitRes.ok) throw new Error(`获取最新提交失败 (${commitRes.status})`);
+        const baseTreeSha = (await commitRes.json()).tree.sha;
+
+        const treeRes = await fetch(`${API}/git/trees`, {
+            method: 'POST',
+            headers: authHeaders(true),
+            body: JSON.stringify({ base_tree: baseTreeSha, tree: ops })
+        });
+        if (!treeRes.ok) {
+            const err = await treeRes.json().catch(() => ({}));
+            throw new Error(`整理文件失败 (${treeRes.status}): ${err.message || ''}`);
+        }
+        const treeData = await treeRes.json();
+
+        const commitCreateRes = await fetch(`${API}/git/commits`, {
+            method: 'POST',
+            headers: authHeaders(true),
+            body: JSON.stringify({
+                message,
+                tree: treeData.sha,
+                parents: [baseCommitSha]
+            })
+        });
+        if (!commitCreateRes.ok) {
+            const err = await commitCreateRes.json().catch(() => ({}));
+            throw new Error(`保存提交失败 (${commitCreateRes.status}): ${err.message || ''}`);
+        }
+        const newCommit = await commitCreateRes.json();
+
+        const refUpdateRes = await fetch(`${API}/git/refs/heads/${GITHUB_BRANCH}`, {
+            method: 'PATCH',
+            headers: authHeaders(true),
+            body: JSON.stringify({ sha: newCommit.sha, force: false })
+        });
+
+        if (refUpdateRes.ok) return;
+
+        const err = await refUpdateRes.json().catch(() => ({}));
+        lastErr = `HTTP ${refUpdateRes.status}: ${err.message || '更新分支失败'}`;
+
+        if ([409, 422].includes(refUpdateRes.status) && attempt < MAX_REF_RETRY) {
+            await sleep(700 * attempt);
+            continue;
+        }
+        throw new Error(`更新分支失败 (${lastErr})`);
+    }
+    throw new Error(`更新分支失败 (${lastErr})`);
 }
 
 /* ---------- 拖拽 / 选择 ---------- */
@@ -522,7 +644,7 @@ function updateProgress(done, total, text) {
 
 /* ---------- 批量上传 ---------- */
 async function handleFiles(fileList) {
-    if (isUploading) return showToast('正在上传中，稍等一下~', true);
+    if (isUploading) return showToast('正在处理中，稍等一下~', true);
     if (!token) return showToast('请先在上面输入钥匙！', true);
 
     let files = Array.from(fileList).filter(f =>
@@ -620,7 +742,6 @@ async function handleFiles(fileList) {
 async function uploadBatch(state, skipDup) {
     const total = state.length;
 
-    // 获取已有文件树用于去重
     const treeData = await fetchRepoTree();
     const existingBySha = new Map();
     const existingByPath = new Map();
@@ -782,7 +903,7 @@ async function uploadBatch(state, skipDup) {
     throw new Error(`更新分支失败 (${lastErr})`);
 }
 
-/* ---------- 文件夹下拉更新 ---------- */
+/* ---------- 上传文件夹下拉 ---------- */
 function updateFolderOptions(dirs) {
     const select = folderSelect;
     const prev = select.value;
@@ -805,6 +926,207 @@ function updateFolderOptions(dirs) {
     onFolderSelectChange();
 }
 
+/* ---------- 移动模态 ---------- */
+const moveFolderSelect = document.getElementById('moveFolderSelect');
+const moveCustomInput = document.getElementById('moveCustomInput');
+
+function onMoveFolderChange() {
+    const isCustom = moveFolderSelect.value === '__custom__';
+    moveCustomInput.style.display = isCustom ? 'block' : 'none';
+    if (isCustom) moveCustomInput.focus();
+}
+moveFolderSelect.addEventListener('change', onMoveFolderChange);
+
+function populateMoveFolderSelect() {
+    const prev = moveFolderSelect.value;
+    [...moveFolderSelect.querySelectorAll('option[data-dynamic]')].forEach(o => o.remove());
+    const customOpt = moveFolderSelect.querySelector('option[value="__custom__"]');
+    const dirsSet = new Set([...knownDirs, 'images', 'music', 'videos'].filter(Boolean));
+    const dirs = [...dirsSet].sort((a, b) => a.localeCompare(b, 'zh-CN'));
+    dirs.forEach(d => {
+        const o = document.createElement('option');
+        o.value = d;
+        o.textContent = '📁 ' + d;
+        o.dataset.dynamic = '1';
+        moveFolderSelect.insertBefore(o, customOpt);
+    });
+    if (prev && [...moveFolderSelect.options].some(o => o.value === prev)) {
+        moveFolderSelect.value = prev;
+    } else {
+        moveFolderSelect.value = '__auto__';
+    }
+    onMoveFolderChange();
+}
+
+function openMoveModal(paths) {
+    if (isUploading) return showToast('正在处理中，稍等一下~', true);
+    if (!paths || !paths.length) return;
+    moveTargetPaths = paths.slice();
+    populateMoveFolderSelect();
+    document.getElementById('moveModalTitle').textContent = `移动 ${paths.length} 个文件到...`;
+    document.getElementById('moveModal').classList.add('show');
+}
+
+function closeMoveModal() {
+    document.getElementById('moveModal').classList.remove('show');
+    moveTargetPaths = [];
+}
+
+document.getElementById('moveCancelBtn').addEventListener('click', closeMoveModal);
+document.getElementById('moveModal').addEventListener('click', (e) => {
+    if (e.target.id === 'moveModal') closeMoveModal();
+});
+
+async function confirmMove() {
+    if (!moveTargetPaths.length) return closeMoveModal();
+    const selectVal = moveFolderSelect.value;
+    let target;
+    if (selectVal === '__auto__') target = { auto: true, folder: '' };
+    else if (selectVal === '__root__') target = { auto: false, folder: '' };
+    else if (selectVal === '__custom__') target = { auto: false, folder: sanitizeFolder(moveCustomInput.value) };
+    else target = { auto: false, folder: sanitizeFolder(selectVal) };
+
+    const plan = new Map();
+    const addPlan = (oldPath) => {
+        if (!oldPath || plan.has(oldPath)) return;
+        const filename = oldPath.split('/').pop();
+        const dir = target.auto ? autoClassifyDir(filename) : target.folder;
+        const newPath = dir ? `${dir}/${filename}` : filename;
+        plan.set(oldPath, newPath);
+    };
+
+    moveTargetPaths.forEach(p => {
+        addPlan(p);
+        if (/\.(mp3|wav|m4a|ogg|flac|aac)$/i.test(p)) {
+            const baseKey = p.replace(/\.[^./]+$/, '').toLowerCase();
+            const lrcInfo = lrcMap[baseKey];
+            if (lrcInfo && lrcInfo.path) addPlan(lrcInfo.path);
+        }
+    });
+
+    const moveEntries = [];
+    const targetSet = new Set();
+    for (const [oldPath, newPath] of plan) {
+        if (oldPath === newPath) continue;
+        const sha = repoBlobMap.get(oldPath);
+        if (!sha) continue;
+        moveEntries.push({ oldPath, newPath, sha });
+        targetSet.add(newPath);
+    }
+
+    if (!moveEntries.length) {
+        closeMoveModal();
+        return showToast('文件已经在目标文件夹里啦~');
+    }
+
+    const conflicts = [];
+    for (const e of moveEntries) {
+        const existingSha = repoBlobMap.get(e.newPath);
+        if (existingSha && existingSha !== e.sha) conflicts.push(e);
+    }
+    if (conflicts.length) {
+        const sample = conflicts.slice(0, 3).map(c => c.newPath).join('\n');
+        const msg = `目标位置已有 ${conflicts.length} 个同名文件：\n${sample}${conflicts.length > 3 ? '\n...' : ''}\n\n点“确定”覆盖，点“取消”放弃移动`;
+        if (!confirm(msg)) return;
+    }
+
+    closeMoveModal();
+    isUploading = true;
+    showToast(`正在移动 ${moveEntries.length} 个文件...`);
+
+    try {
+        const opsByPath = new Map();
+        for (const e of moveEntries) {
+            const existingSha = repoBlobMap.get(e.newPath);
+            if (!(existingSha && existingSha === e.sha)) {
+                opsByPath.set(e.newPath, { path: e.newPath, mode: '100644', type: 'blob', sha: e.sha });
+            }
+            if (!targetSet.has(e.oldPath)) {
+                opsByPath.set(e.oldPath, { path: e.oldPath, mode: '100644', type: 'blob', sha: null });
+            }
+        }
+        const ops = [...opsByPath.values()];
+        if (!ops.length) {
+            showToast('无需移动');
+        } else {
+            await applyTreeOps(ops, `移动 ${moveEntries.length} 个文件 (${new Date().toLocaleString('zh-CN')})`);
+            selectedPaths.clear();
+            showToast(`成功移动 ${moveEntries.length} 个文件！🐾`);
+            await loadGallery();
+        }
+    } catch (e) {
+        showToast(`移动失败: ${e.message}`, true);
+    } finally {
+        isUploading = false;
+    }
+}
+document.getElementById('moveConfirmBtn').addEventListener('click', confirmMove);
+
+/* ---------- 批量选择 / 删除 ---------- */
+function refreshBatchBar() {
+    const count = selectedPaths.size;
+    document.getElementById('batchCount').textContent = `已选 ${count} 项`;
+    const show = count > 0;
+    document.getElementById('batchBar').classList.toggle('show', show);
+    document.body.classList.toggle('has-batch-bar', show);
+}
+
+function syncCheckboxes() {
+    document.querySelectorAll('.card-check').forEach(cb => {
+        cb.checked = selectedPaths.has(cb.dataset.path);
+    });
+}
+
+document.getElementById('selectAllBtn').addEventListener('click', () => {
+    allGalleryPaths.forEach(p => selectedPaths.add(p));
+    syncCheckboxes();
+    refreshBatchBar();
+});
+
+document.getElementById('clearSelectBtn').addEventListener('click', () => {
+    selectedPaths.clear();
+    syncCheckboxes();
+    refreshBatchBar();
+});
+
+document.getElementById('batchMoveBtn').addEventListener('click', () => {
+    if (!selectedPaths.size) return;
+    openMoveModal([...selectedPaths]);
+});
+
+document.getElementById('batchDeleteBtn').addEventListener('click', batchDeleteSelected);
+
+async function batchDeleteSelected() {
+    if (isUploading) return showToast('正在处理中，稍等一下~', true);
+    if (!selectedPaths.size) return;
+
+    const paths = [...selectedPaths];
+    const deleteSet = new Set(paths);
+    paths.forEach(p => {
+        if (/\.(mp3|wav|m4a|ogg|flac|aac)$/i.test(p)) {
+            const baseKey = p.replace(/\.[^./]+$/, '').toLowerCase();
+            if (lrcMap[baseKey]) deleteSet.add(lrcMap[baseKey].path);
+        }
+    });
+    const deletePaths = [...deleteSet];
+    const extra = deletePaths.length - paths.length;
+    if (!confirm(`确定删除所选的 ${paths.length} 个文件吗？${extra ? `\n会同时删除 ${extra} 个关联歌词文件` : ''}`)) return;
+
+    isUploading = true;
+    showToast('正在删除...');
+    try {
+        const ops = deletePaths.map(p => ({ path: p, mode: '100644', type: 'blob', sha: null }));
+        await applyTreeOps(ops, `批量删除 ${deletePaths.length} 个文件 (${new Date().toLocaleString('zh-CN')})`);
+        selectedPaths.clear();
+        showToast(`已删除 ${deletePaths.length} 个文件`);
+        await loadGallery();
+    } catch (e) {
+        showToast(`删除失败: ${e.message}`, true);
+    } finally {
+        isUploading = false;
+    }
+}
+
 /* ---------- 图库 ---------- */
 async function loadGallery() {
     const gallery = document.getElementById('gallery');
@@ -818,14 +1140,18 @@ async function loadGallery() {
         if (treeData.truncated) showToast('仓库文件太多，图库可能显示不全', true);
         const tree = treeData.tree || [];
 
-        const lrcMap = {};
+        repoBlobMap = new Map();
+        lrcMap = {};
         const folderDirs = new Set();
+
         tree.forEach(t => {
             if (t.type === 'blob') {
+                repoBlobMap.set(t.path, t.sha);
                 const dir = t.path.includes('/') ? t.path.slice(0, t.path.lastIndexOf('/')) : '';
                 if (dir) folderDirs.add(dir);
             }
         });
+        knownDirs = folderDirs;
         updateFolderOptions([...folderDirs]);
 
         const files = [];
@@ -841,6 +1167,10 @@ async function loadGallery() {
             }
             files.push(t);
         });
+
+        allGalleryPaths = files.map(f => f.path);
+        selectedPaths = new Set([...selectedPaths].filter(p => repoBlobMap.has(p) && !/\.lrc$/i.test(p)));
+        refreshBatchBar();
 
         gallery.innerHTML = '';
         if (!files.length) {
@@ -903,16 +1233,30 @@ async function loadGallery() {
                     <div class="preview">${previewHtml}</div>
                     ${lrcInfo ? '<div class="lyrics-box"></div>' : ''}
                     <div class="info">
-                        <div class="filename" title="${escapeHtml(file.path)}">${escapeHtml(name)}</div>
+                        <div class="filename-row">
+                            <input type="checkbox" class="card-check">
+                            <div class="filename" title="${escapeHtml(file.path)}">${escapeHtml(name)}</div>
+                        </div>
                         <input type="text" class="link-input" value="${escapeHtml(pUrl)}" readonly>
                         <div class="actions">
                             <button class="btn-copy">复制</button>
+                            <button class="btn-move">移动</button>
                             <button class="btn-danger">删除</button>
                         </div>
                     </div>
                 `;
 
+                const checkbox = card.querySelector('.card-check');
+                checkbox.dataset.path = file.path;
+                checkbox.checked = selectedPaths.has(file.path);
+                checkbox.addEventListener('change', () => {
+                    if (checkbox.checked) selectedPaths.add(file.path);
+                    else selectedPaths.delete(file.path);
+                    refreshBatchBar();
+                });
+
                 card.querySelector('.btn-copy').addEventListener('click', () => copyText(pUrl));
+                card.querySelector('.btn-move').addEventListener('click', () => openMoveModal([file.path]));
                 card.querySelector('.btn-danger').addEventListener('click', () =>
                     deleteFile(file.path, file.sha, lrcInfo ? lrcInfo.path : null, lrcInfo ? lrcInfo.sha : null)
                 );
@@ -995,34 +1339,28 @@ function fallbackCopy(text) {
     document.body.removeChild(ta);
 }
 
-async function deleteOne(path, sha) {
-    const res = await fetch(`${API}/contents/${encodePath(path)}`, {
-        method: 'DELETE',
-        headers: authHeaders(true),
-        body: JSON.stringify({ message: `删除了 ${path}`, sha, branch: GITHUB_BRANCH })
-    });
-    if (!res.ok) {
-        const err = await res.json().catch(() => ({}));
-        throw new Error(err.message || res.status);
-    }
-}
-
 async function deleteFile(path, sha, lrcPath, lrcSha) {
+    if (isUploading) return showToast('正在处理中，稍等一下~', true);
     if (!confirm(`真的不要 ${path} 了吗？${lrcPath ? '\n会同时删除歌词 ' + lrcPath : ''}`)) return;
+
+    isUploading = true;
     showToast('正在删除...');
     try {
-        await deleteOne(path, sha);
-        if (lrcPath && lrcSha) {
-            try { await deleteOne(lrcPath, lrcSha); } catch {}
-        }
+        const ops = [{ path, mode: '100644', type: 'blob', sha: null }];
+        if (lrcPath) ops.push({ path: lrcPath, mode: '100644', type: 'blob', sha: null });
+        await applyTreeOps(ops, `删除了 ${path}`);
+        selectedPaths.delete(path);
         showToast('已经删掉啦');
-        loadGallery();
+        await loadGallery();
     } catch (e) {
         showToast(`删除失败: ${e.message}`, true);
+    } finally {
+        isUploading = false;
     }
 }
 
 onFolderSelectChange();
+onMoveFolderChange();
 if (token) loadGallery();
 </script>
 </body>
