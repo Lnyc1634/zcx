@@ -29,29 +29,31 @@ button:active { transform: scale(0.95); }
 .drop-zone.dragging { border-color: var(--pink); background: #fff0f5; transform: scale(0.99); }
 .drop-zone p { margin-bottom: 10px; color: var(--pink); font-weight: bold; }
 .drop-zone span { font-size: 12px; color: #999; }
+.folder-controls { display: flex; flex-direction: column; gap: 10px; }
+.folder-row { display: flex; align-items: center; gap: 8px; }
+.folder-label { font-size: 13px; font-weight: bold; color: var(--purple); flex-shrink: 0; }
+.folder-row select { flex: 1; padding: 10px; border: 2px solid var(--pink-light); border-radius: 12px; outline: none; font-size: 13px; color: var(--text); background: #fff; min-width: 0; }
+.folder-row select:focus { border-color: var(--pink); }
+.custom-folder-input { width: 100%; padding: 10px; border: 2px solid var(--pink-light); border-radius: 12px; font-size: 13px; color: var(--text); outline: none; }
+.custom-folder-input:focus { border-color: var(--pink); }
+.check-row { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text); cursor: pointer; }
+.check-row input { width: 18px; height: 18px; accent-color: var(--purple); }
 .toolbar { display: flex; justify-content: space-between; align-items: center; margin: 20px 0 10px; padding: 0 5px; }
 .toolbar h2 { font-size: 16px; color: var(--purple); }
 .toolbar button { padding: 8px 15px; font-size: 12px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.folder-section { margin-bottom: 16px; }
+.folder-header { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #fff; border-radius: 14px; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.03); border: 1px solid #fce7f3; font-weight: bold; color: var(--purple); font-size: 14px; user-select: none; }
+.folder-header .folder-count { font-size: 11px; color: #bbb; font-weight: normal; }
+.folder-header .folder-arrow { margin-left: auto; font-size: 12px; color: #bbb; transition: transform 0.2s; }
+.folder-section.collapsed .folder-arrow { transform: rotate(-90deg); }
+.folder-section.collapsed .grid { display: none; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 10px; }
 .card { background: var(--white); border-radius: 16px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.05); display: flex; flex-direction: column; border: 1px solid #fce7f3; }
 .preview { height: 120px; background: #fdf6f9; display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .preview img { width: 100%; height: 100%; object-fit: cover; }
 .preview video { width: 100%; height: 100%; object-fit: contain; }
 .preview audio { width: 90%; }
-.lyrics-box {
-    display: none;
-    max-height: 72px;
-    overflow-y: auto;
-    margin: 0 10px 6px;
-    padding: 6px 8px;
-    background: #fffafb;
-    border-radius: 8px;
-    font-size: 11px;
-    line-height: 1.6;
-    color: #aaa;
-    position: relative;
-    scrollbar-width: thin;
-}
+.lyrics-box { display: none; max-height: 72px; overflow-y: auto; margin: 0 10px 6px; padding: 6px 8px; background: #fffafb; border-radius: 8px; font-size: 11px; line-height: 1.6; color: #aaa; scrollbar-width: thin; }
 .lyrics-line { transition: color 0.2s; }
 .lyrics-line.active { color: var(--purple); font-weight: bold; }
 .info { padding: 10px; display: flex; flex-direction: column; gap: 6px; }
@@ -66,21 +68,22 @@ button:active { transform: scale(0.95); }
 .progress-track { height: 8px; background: #fdf6f9; border-radius: 4px; overflow: hidden; }
 .progress-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--pink), var(--purple)); border-radius: 4px; transition: width 0.3s; }
 .upload-list { margin-top: 10px; max-height: 200px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; }
-.upload-item { display: flex; justify-content: space-between; align-items: center; font-size: 11px; padding: 5px 8px; background: #fffafb; border-radius: 8px; }
+.upload-item { display: flex; justify-content: space-between; align-items: center; font-size: 11px; padding: 5px 8px; background: #fffafb; border-radius: 8px; gap: 6px; }
 .upload-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.upload-state { margin-left: 8px; font-weight: bold; flex-shrink: 0; }
+.upload-state { margin-left: 8px; font-weight: bold; flex-shrink: 0; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .state-pending { color: #bbb; }
 .state-uploading { color: var(--purple); }
 .state-done { color: #4caf50; }
+.state-skipped { color: #8a7f9a; }
 .state-error { color: #ff6b6b; }
-.toast { position: fixed; bottom: 40px; left: 50%; transform: translateX(-50%) translateY(20px); background: rgba(255, 154, 158, 0.95); color: white; padding: 10px 20px; border-radius: 20px; font-size: 14px; font-weight: bold; opacity: 0; transition: 0.3s; pointer-events: none; z-index: 1000; box-shadow: 0 4px 15px rgba(255, 154, 158, 0.4); max-width: 85%; text-align: center; }
+.toast { position: fixed; bottom: 40px; left: 50%; transform: translateX(-50%) translateY(20px); background: rgba(255, 154, 158, 0.95); color: white; padding: 10px 20px; border-radius: 20px; font-size: 14px; font-weight: bold; opacity: 0; transition: 0.3s; pointer-events: none; z-index: 1000; box-shadow: 0 4px 15px rgba(255, 154, 158, 0.4); max-width: 85%; text-align: center; word-break: break-word; }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
 </head>
 <body>
 <header>
     <h1>🐱 喵喵图床</h1>
-    <p>批量上传 · MP3自动内嵌歌词 · 网页同步歌词</p>
+    <p>批量上传 · 文件夹分类 · 自动去重 · MP3内嵌歌词</p>
 </header>
 
 <div class="container">
@@ -92,11 +95,29 @@ button:active { transform: scale(0.95); }
         </div>
     </div>
 
+    <div class="panel" style="padding: 14px;">
+        <div class="folder-controls">
+            <div class="folder-row">
+                <span class="folder-label">📁 存放位置</span>
+                <select id="folderSelect">
+                    <option value="__auto__" selected>✨ 按类型自动分类</option>
+                    <option value="__root__">🏠 根目录</option>
+                    <option value="images">📷 images（图片）</option>
+                    <option value="music">🎵 music（音乐）</option>
+                    <option value="videos">🎬 videos（视频）</option>
+                    <option value="__custom__">✏️ 新建/自定义文件夹...</option>
+                </select>
+            </div>
+            <input type="text" id="customFolderInput" class="custom-folder-input" style="display:none" placeholder="输入文件夹名，如 旅行/2024（留空=根目录）">
+            <label class="check-row"><input type="checkbox" id="skipDuplicates" checked> 跳过重复内容（防止重复上传）</label>
+        </div>
+    </div>
+
     <div class="panel" style="padding: 10px;">
         <div class="drop-zone" id="dropZone">
             <div style="font-size: 30px; margin-bottom: 5px;">☁️</div>
             <p>点我选文件，或者拖进来</p>
-            <span>批量上传：图片 / 音频 / 视频 / LRC歌词</span>
+            <span>批量上传：图片 / 音频 / 视频 / 同名LRC歌词</span>
             <input type="file" id="fileInput" multiple accept="image/*,audio/*,video/*,.lrc,text/plain" style="display: none;">
         </div>
         <div class="progress-wrap" id="progressWrap">
@@ -113,7 +134,7 @@ button:active { transform: scale(0.95); }
         <h2>✨ 我的收藏</h2>
         <button onclick="loadGallery()">刷新</button>
     </div>
-    <div class="grid" id="gallery"></div>
+    <div id="gallery"></div>
 </div>
 <div id="toast" class="toast"></div>
 
@@ -123,13 +144,20 @@ const GITHUB_REPO = 'zcx';
 const GITHUB_BRANCH = 'main';
 const BASE_URL = `https://${GITHUB_USER}.github.io/${GITHUB_REPO}/`;
 const API = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}`;
-const BLOB_CONCURRENCY = 4;
+const BLOB_CONCURRENCY = 10;
 const MAX_FILE_SIZE = 25 * 1024 * 1024;
+const MAX_REF_RETRY = 4;
+const BIG_FILE_THRESHOLD = 8 * 1024 * 1024;
 
 let token = localStorage.getItem('gh_token') || '';
 const tokenInput = document.getElementById('tokenInput');
 if (token) tokenInput.value = token;
 let isUploading = false;
+let collapseState = {};
+
+const folderSelect = document.getElementById('folderSelect');
+const customFolderInput = document.getElementById('customFolderInput');
+const skipDuplicatesEl = document.getElementById('skipDuplicates');
 
 function authHeaders(json) {
     const h = { 'Authorization': `token ${token}` };
@@ -147,7 +175,7 @@ function showToast(msg, isError) {
     toast.style.background = isError ? 'rgba(255, 107, 107, 0.95)' : 'rgba(255, 154, 158, 0.95)';
     toast.classList.add('show');
     clearTimeout(showToast._t);
-    showToast._t = setTimeout(() => toast.classList.remove('show'), 2800);
+    showToast._t = setTimeout(() => toast.classList.remove('show'), 5000);
 }
 
 function saveToken() {
@@ -159,19 +187,66 @@ function saveToken() {
     loadGallery();
 }
 
-/* ---------- 文件读取工具 ---------- */
-function readAsBase64(file) {
-    return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => {
-            const r = reader.result;
-            resolve(r.slice(r.indexOf(',') + 1));
-        };
-        reader.onerror = () => reject(new Error('读取文件失败'));
-        reader.readAsDataURL(file);
-    });
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+function encodePath(path) {
+    return path.split('/').map(encodeURIComponent).join('/');
+}
+function rawUrl(path) {
+    return `https://raw.githubusercontent.com/${GITHUB_USER}/${GITHUB_REPO}/${GITHUB_BRANCH}/${encodePath(path)}`;
+}
+function pagesUrl(path) {
+    return `https://${GITHUB_USER}.github.io/${GITHUB_REPO}/${encodePath(path)}`;
 }
 
+function sanitizeFolder(v) {
+    return String(v || '').trim().replace(/\\/g, '/').split('/')
+        .map(x => x.trim())
+        .filter(x => x && x !== '.' && x !== '..')
+        .map(x => x.replace(/[<>:"|?*\u0000-\u001f]/g, '_'))
+        .join('/');
+}
+
+function autoClassifyDir(fileName) {
+    if (/\.(jpg|jpeg|png|gif|webp|svg|bmp|ico)$/i.test(fileName)) return 'images';
+    if (/\.(mp3|wav|m4a|ogg|flac|aac)$/i.test(fileName)) return 'music';
+    if (/\.(mp4|webm|mov)$/i.test(fileName)) return 'videos';
+    if (/\.lrc$/i.test(fileName)) return 'music';
+    return '';
+}
+
+function onFolderSelectChange() {
+    const isCustom = folderSelect.value === '__custom__';
+    customFolderInput.style.display = isCustom ? 'block' : 'none';
+    if (isCustom) customFolderInput.focus();
+}
+folderSelect.addEventListener('change', onFolderSelectChange);
+
+function getTargetFolder() {
+    const val = folderSelect.value;
+    if (val === '__auto__') return { auto: true, folder: '' };
+    if (val === '__root__') return { auto: false, folder: '' };
+    if (val === '__custom__') return { auto: false, folder: sanitizeFolder(customFolderInput.value) };
+    return { auto: false, folder: sanitizeFolder(val) };
+}
+
+/* ---------- 大文件并发限制（大文件最多同时 2 个） ---------- */
+let bigActive = 0;
+const bigQueue = [];
+function acquireBig() {
+    if (bigActive < 2) { bigActive++; return Promise.resolve(); }
+    return new Promise(resolve => bigQueue.push(resolve));
+}
+function releaseBig() {
+    if (bigQueue.length) {
+        const resolve = bigQueue.shift();
+        resolve();
+    } else {
+        bigActive = Math.max(0, bigActive - 1);
+    }
+}
+
+/* ---------- 读取工具 ---------- */
 function arrayBufferToBase64(buffer) {
     const bytes = new Uint8Array(buffer);
     let binary = '';
@@ -196,6 +271,34 @@ function readFileText(file) {
         reader.onerror = () => reject(new Error('读取歌词失败'));
         reader.readAsArrayBuffer(file);
     });
+}
+
+async function fetchLrcText(url) {
+    const res = await fetch(url);
+    const buf = await res.arrayBuffer();
+    let text = new TextDecoder('utf-8').decode(buf);
+    if (text.includes('\uFFFD')) {
+        try { text = new TextDecoder('gbk').decode(buf); } catch {}
+    }
+    return text.replace(/^\uFEFF/, '');
+}
+
+/* ---------- git blob SHA1 ---------- */
+async function gitBlobSha(bytes) {
+    if (!crypto || !crypto.subtle || !crypto.subtle.digest) return null;
+    try {
+        const prefix = new TextEncoder().encode(`blob ${bytes.byteLength}\0`);
+        const data = new Uint8Array(prefix.length + bytes.byteLength);
+        data.set(prefix, 0);
+        data.set(bytes, prefix.length);
+        const hashBuf = await crypto.subtle.digest('SHA-1', data);
+        const hash = new Uint8Array(hashBuf);
+        let hex = '';
+        for (let i = 0; i < hash.length; i++) hex += hash[i].toString(16).padStart(2, '0');
+        return hex;
+    } catch {
+        return null;
+    }
 }
 
 /* ---------- ID3 歌词内嵌 ---------- */
@@ -223,7 +326,6 @@ function encodeUtf16LEWithBom(str) {
     return out;
 }
 
-// 把 LRC 写入 MP3 的 ID3 USLT 歌词标签，保留原封面/歌名等
 function embedLrcToMp3(arrayBuffer, lrcText) {
     const bytes = new Uint8Array(arrayBuffer);
     let verMajor = 3;
@@ -238,7 +340,10 @@ function embedLrcToMp3(arrayBuffer, lrcText) {
         const dataEnd = Math.min(bytes.length, 10 + tagSize);
         audioStart = Math.min(bytes.length, 10 + tagSize + hasFooter);
 
-        if (verMajor >= 3) {
+        if (verMajor < 3) {
+            verMajor = 3;
+            existingFrames = [];
+        } else {
             let pos = 10;
             if (flags & 0x40) {
                 if (verMajor === 3) {
@@ -264,18 +369,17 @@ function embedLrcToMp3(arrayBuffer, lrcText) {
         }
     }
 
-    // 构建 USLT 帧（UTF-16LE 带 BOM，中文兼容好）
     const lyricsBytes = encodeUtf16LEWithBom(lrcText);
-    const desc = new Uint8Array([0xFF, 0xFE, 0x00, 0x00]); // 空描述符
+    const desc = new Uint8Array([0xFF, 0xFE, 0x00, 0x00]);
     const body = new Uint8Array(1 + 3 + desc.length + lyricsBytes.length);
     let p = 0;
-    body[p++] = 0x01; // UTF-16 with BOM
-    body[p++] = 0x7A; body[p++] = 0x68; body[p++] = 0x6F; // zho
+    body[p++] = 0x01;
+    body[p++] = 0x7A; body[p++] = 0x68; body[p++] = 0x6F;
     body.set(desc, p); p += desc.length;
     body.set(lyricsBytes, p);
 
     const frameHead = new Uint8Array(10);
-    frameHead.set([0x55, 0x53, 0x4C, 0x54], 0); // USLT
+    frameHead.set([0x55, 0x53, 0x4C, 0x54], 0);
     const sizeBytes = verMajor === 4 ? intToSyncsafe(body.length) : uint32ToBytes(body.length);
     frameHead.set(sizeBytes, 4);
     const usltFrame = new Uint8Array(10 + body.length);
@@ -295,6 +399,14 @@ function embedLrcToMp3(arrayBuffer, lrcText) {
     out.set(usltFrame, off); off += usltFrame.length;
     out.set(audio, off);
     return out.buffer;
+}
+
+async function getFinalBytes(s) {
+    let buf = await s.file.arrayBuffer();
+    if (s.embedLrc && /\.mp3$/i.test(s.file.name)) {
+        buf = embedLrcToMp3(buf, s.embedLrc);
+    }
+    return buf;
 }
 
 /* ---------- LRC 解析 ---------- */
@@ -319,14 +431,37 @@ function parseLrc(lrcText) {
     return result;
 }
 
-async function fetchLrcText(url) {
-    const res = await fetch(url);
-    const buf = await res.arrayBuffer();
-    let text = new TextDecoder('utf-8').decode(buf);
-    if (text.includes('\uFFFD')) {
-        try { text = new TextDecoder('gbk').decode(buf); } catch {}
+/* ---------- 仓库树 ---------- */
+async function fetchRepoTree() {
+    const res = await fetch(`${API}/git/trees/${GITHUB_BRANCH}?recursive=1`, { headers: authHeaders() });
+    if (!res.ok) {
+        if (res.status === 401) throw new Error('Token 不对或过期了');
+        if (res.status === 404) throw new Error('找不到仓库或分支');
+        throw new Error(`获取文件列表失败 (${res.status})`);
     }
-    return text.replace(/^\uFEFF/, '');
+    return res.json();
+}
+
+/* ---------- blob 上传（带重试） ---------- */
+async function createBlob(base64) {
+    let lastMsg = '';
+    for (let attempt = 1; attempt <= 3; attempt++) {
+        const res = await fetch(`${API}/git/blobs`, {
+            method: 'POST',
+            headers: authHeaders(true),
+            body: JSON.stringify({ content: base64, encoding: 'base64' })
+        });
+        if (res.ok) return (await res.json()).sha;
+        const err = await res.json().catch(() => ({}));
+        lastMsg = err.message || `HTTP ${res.status}`;
+        const isRateLimit = /rate limit/i.test(lastMsg);
+        if ((res.status === 429 || res.status >= 500 || (res.status === 403 && isRateLimit)) && attempt < 3) {
+            await sleep(900 * attempt);
+            continue;
+        }
+        throw new Error(lastMsg);
+    }
+    throw new Error(lastMsg || '上传失败');
 }
 
 /* ---------- 拖拽 / 选择 ---------- */
@@ -349,6 +484,13 @@ dropZone.addEventListener('drop', e => {
     if (e.dataTransfer && e.dataTransfer.files.length) handleFiles(e.dataTransfer.files);
 });
 
+window.addEventListener('beforeunload', e => {
+    if (isUploading) {
+        e.preventDefault();
+        e.returnValue = '';
+    }
+});
+
 /* ---------- 进度 ---------- */
 function renderQueue(state) {
     const list = document.getElementById('uploadList');
@@ -359,12 +501,15 @@ function renderQueue(state) {
         let text = '等待中', cls = 'state-pending';
         if (s.status === 'uploading') { text = '上传中...'; cls = 'state-uploading'; }
         else if (s.status === 'done') {
-            text = s.embedLrc ? '✓ 完成(内嵌歌词)' : '✓ 完成';
+            if (s.embedLrc) text = '✓ 完成(内嵌歌词)';
+            else if (s.overwrite) text = '✓ 完成(覆盖)';
+            else text = '✓ 完成';
             cls = 'state-done';
         }
+        else if (s.status === 'skipped') { text = '⏭ 跳过(重复)'; cls = 'state-skipped'; }
         else if (s.status === 'error') { text = '✗ ' + (s.error || '失败'); cls = 'state-error'; }
-        const name = s.file.name + (s.embedLrc ? ' 🎵' : '');
-        item.innerHTML = `<span class="upload-name">${escapeHtml(name)}</span><span class="upload-state ${cls}">${escapeHtml(text)}</span>`;
+        item.title = (s.path || s.file.name) + (s.skipReason ? '\n' + s.skipReason : '') + (s.error ? '\n' + s.error : '');
+        item.innerHTML = `<span class="upload-name">${escapeHtml(s.path || s.file.name)}</span><span class="upload-state ${cls}">${escapeHtml(text)}</span>`;
         list.appendChild(item);
     });
 }
@@ -383,6 +528,7 @@ async function handleFiles(fileList) {
     let files = Array.from(fileList).filter(f =>
         f.name !== 'index.html' &&
         f.name !== 'README.md' &&
+        f.name !== 'CNAME' &&
         !f.name.startsWith('.')
     );
     if (!files.length) return;
@@ -394,7 +540,6 @@ async function handleFiles(fileList) {
         if (!files.length) return;
     }
 
-    // 找同名 lrc
     const lrcFiles = files.filter(f => /\.lrc$/i.test(f.name));
     const lrcTextMap = {};
     for (const lf of lrcFiles) {
@@ -403,54 +548,91 @@ async function handleFiles(fileList) {
         } catch {}
     }
 
+    const target = getTargetFolder();
+    const pathSeen = new Map();
     const state = files.map(f => {
+        let dir = target.auto ? autoClassifyDir(f.name) : target.folder;
+        const path = dir ? `${dir}/${f.name}` : f.name;
         let embedLrc = null;
         if (/\.mp3$/i.test(f.name)) {
             const base = f.name.replace(/\.mp3$/i, '').toLowerCase();
             if (lrcTextMap[base]) embedLrc = lrcTextMap[base];
         }
-        return { file: f, status: 'pending', error: null, sha: null, embedLrc };
+        const dup = pathSeen.has(path);
+        if (!dup) pathSeen.set(path, f.name);
+        return {
+            file: f,
+            path,
+            status: dup ? 'error' : 'pending',
+            error: dup ? '同批次路径重复' : null,
+            sha: null,
+            embedLrc,
+            skipReason: null,
+            overwrite: false
+        };
     });
 
     const wrap = document.getElementById('progressWrap');
     wrap.classList.add('show');
     renderQueue(state);
-    updateProgress(0, state.length, '正在读取仓库信息...');
+    updateProgress(0, state.length, '正在准备上传...');
 
     isUploading = true;
+    let batchError = null;
     try {
-        await uploadBatch(state);
-        const ok = state.filter(s => s.status === 'done').length;
-        const fail = state.filter(s => s.status === 'error').length;
-        if (fail === 0) showToast(`全部 ${ok} 个文件上传成功！🎉`);
-        else if (ok === 0) showToast('全部上传失败，看看红色提示~', true);
-        else showToast(`成功 ${ok} 个，失败 ${fail} 个`, true);
+        await uploadBatch(state, skipDuplicatesEl.checked);
     } catch (e) {
-        showToast(e.message || '上传失败', true);
+        batchError = e;
     }
     isUploading = false;
-    loadGallery();
+
+    if (batchError) {
+        state.forEach(s => {
+            if (s.status === 'done' || s.status === 'pending' || s.status === 'uploading') {
+                s.status = 'error';
+                s.error = '上传失败';
+            }
+        });
+        renderQueue(state);
+    }
+
+    await loadGallery();
+
+    if (batchError) {
+        showToast(batchError.message || '上传失败', true);
+    } else {
+        const ok = state.filter(s => s.status === 'done').length;
+        const skipped = state.filter(s => s.status === 'skipped').length;
+        const fail = state.filter(s => s.status === 'error').length;
+        if (fail === 0 && skipped === 0) showToast(`全部 ${ok} 个文件上传成功！🎉`);
+        else if (fail === 0 && ok === 0) showToast(`全部 ${skipped} 个都是重复内容，已跳过`);
+        else if (fail === 0) showToast(`成功 ${ok} 个，跳过 ${skipped} 个（重复）`);
+        else showToast(`成功 ${ok}，跳过 ${skipped}，失败 ${fail}`, true);
+    }
 
     setTimeout(() => {
-        if (state.every(s => s.status === 'done')) wrap.classList.remove('show');
-    }, 4000);
+        if (state.every(s => s.status === 'done' || s.status === 'skipped')) {
+            wrap.classList.remove('show');
+        }
+    }, 4500);
 }
 
-async function uploadBatch(state) {
+async function uploadBatch(state, skipDup) {
     const total = state.length;
 
-    const refRes = await fetch(`${API}/git/ref/heads/${GITHUB_BRANCH}`, { headers: authHeaders() });
-    if (!refRes.ok) {
-        if (refRes.status === 401) throw new Error('Token 不对或过期了');
-        if (refRes.status === 404) throw new Error('找不到仓库或分支');
-        throw new Error('获取仓库信息失败');
-    }
-    const baseCommitSha = (await refRes.json()).object.sha;
+    // 获取已有文件树用于去重
+    const treeData = await fetchRepoTree();
+    const existingBySha = new Map();
+    const existingByPath = new Map();
+    (treeData.tree || []).forEach(t => {
+        if (t.type === 'blob') {
+            existingByPath.set(t.path, t);
+            if (!existingBySha.has(t.sha)) existingBySha.set(t.sha, t.path);
+        }
+    });
+    if (treeData.truncated) showToast('仓库文件太多，去重可能不完整', true);
 
-    const commitRes = await fetch(`${API}/git/commits/${baseCommitSha}`, { headers: authHeaders() });
-    if (!commitRes.ok) throw new Error('获取最新提交失败');
-    const baseTreeSha = (await commitRes.json()).tree.sha;
-
+    const batchShaMap = new Map();
     let next = 0, finished = 0;
     updateProgress(0, total, '正在上传文件...');
 
@@ -458,33 +640,65 @@ async function uploadBatch(state) {
         while (next < total) {
             const i = next++;
             const s = state[i];
+            if (s.status === 'error') {
+                finished++;
+                updateProgress(finished, total, '正在上传文件...');
+                continue;
+            }
             s.status = 'uploading';
             renderQueue(state);
+
+            const isBig = s.file.size > BIG_FILE_THRESHOLD;
+            let bigAcquired = false;
             try {
-                let base64;
-                if (s.embedLrc && /\.mp3$/i.test(s.file.name)) {
-                    const buf = await s.file.arrayBuffer();
-                    const newBuf = embedLrcToMp3(buf, s.embedLrc);
-                    base64 = arrayBufferToBase64(newBuf);
-                } else {
-                    base64 = await readAsBase64(s.file);
+                if (isBig) {
+                    await acquireBig();
+                    bigAcquired = true;
                 }
 
-                const res = await fetch(`${API}/git/blobs`, {
-                    method: 'POST',
-                    headers: authHeaders(true),
-                    body: JSON.stringify({ content: base64, encoding: 'base64' })
-                });
-                if (!res.ok) {
-                    const err = await res.json().catch(() => ({}));
-                    throw new Error(err.message || `HTTP ${res.status}`);
+                const finalBuf = await getFinalBytes(s);
+                const bytes = new Uint8Array(finalBuf);
+                const sha = await gitBlobSha(bytes);
+
+                if (skipDup) {
+                    let skipMsg = null;
+                    if (sha) {
+                        const exPath = existingBySha.get(sha);
+                        if (exPath) {
+                            skipMsg = exPath === s.path ? `已存在：${exPath}` : `内容重复：已有 ${exPath}`;
+                        } else if (batchShaMap.has(sha)) {
+                            skipMsg = `与本次上传的 ${batchShaMap.get(sha)} 重复`;
+                        }
+                    } else {
+                        const ex = existingByPath.get(s.path);
+                        if (ex && typeof ex.size === 'number' && ex.size === bytes.byteLength) {
+                            skipMsg = `已存在：${s.path}`;
+                        }
+                    }
+                    if (skipMsg) {
+                        s.status = 'skipped';
+                        s.skipReason = skipMsg;
+                        finished++;
+                        updateProgress(finished, total, '正在上传文件...');
+                        renderQueue(state);
+                        continue;
+                    }
+                    if (sha && !batchShaMap.has(sha)) batchShaMap.set(sha, s.path);
                 }
-                s.sha = (await res.json()).sha;
+
+                const base64 = arrayBufferToBase64(finalBuf);
+                const blobSha = await createBlob(base64);
+                s.sha = blobSha;
                 s.status = 'done';
+                const ex = existingByPath.get(s.path);
+                if (ex && ex.sha !== blobSha) s.overwrite = true;
             } catch (e) {
                 s.status = 'error';
                 s.error = e.message || '上传失败';
+            } finally {
+                if (bigAcquired) releaseBig();
             }
+
             finished++;
             updateProgress(finished, total, '正在上传文件...');
             renderQueue(state);
@@ -493,171 +707,274 @@ async function uploadBatch(state) {
     await Promise.all(Array.from({ length: Math.min(BLOB_CONCURRENCY, total) }, run));
 
     const okItems = state.filter(s => s.status === 'done');
-    if (!okItems.length) throw new Error('没有文件上传成功');
+    if (!okItems.length) return;
 
-    updateProgress(total, total, '正在整理文件...');
     const treeItems = okItems.map(s => ({
-        path: s.file.name,
+        path: s.path,
         mode: '100644',
         type: 'blob',
         sha: s.sha
     }));
-    const treeRes = await fetch(`${API}/git/trees`, {
-        method: 'POST',
-        headers: authHeaders(true),
-        body: JSON.stringify({ base_tree: baseTreeSha, tree: treeItems })
-    });
-    if (!treeRes.ok) throw new Error('整理文件失败');
-    const treeData = await treeRes.json();
 
-    updateProgress(total, total, '正在保存提交...');
-    const commitCreateRes = await fetch(`${API}/git/commits`, {
-        method: 'POST',
-        headers: authHeaders(true),
-        body: JSON.stringify({
-            message: `批量上传 ${treeItems.length} 个文件 (${new Date().toLocaleString('zh-CN')})`,
-            tree: treeData.sha,
-            parents: [baseCommitSha]
-        })
-    });
-    if (!commitCreateRes.ok) throw new Error('保存提交失败');
-    const newCommit = await commitCreateRes.json();
+    let lastErr = '';
+    for (let attempt = 1; attempt <= MAX_REF_RETRY; attempt++) {
+        updateProgress(total, total, attempt === 1 ? '正在整理文件...' : `正在重试保存 (${attempt}/${MAX_REF_RETRY})...`);
 
-    const refUpdateRes = await fetch(`${API}/git/refs/heads/${GITHUB_BRANCH}`, {
-        method: 'PATCH',
-        headers: authHeaders(true),
-        body: JSON.stringify({ sha: newCommit.sha, force: false })
-    });
-    if (!refUpdateRes.ok) throw new Error('更新分支失败');
+        const refRes = await fetch(`${API}/git/ref/heads/${GITHUB_BRANCH}`, { headers: authHeaders() });
+        if (!refRes.ok) {
+            if (refRes.status === 401) throw new Error('Token 不对或过期了');
+            if (refRes.status === 404) throw new Error('找不到仓库或分支');
+            throw new Error(`获取分支失败 (${refRes.status})`);
+        }
+        const baseCommitSha = (await refRes.json()).object.sha;
 
-    updateProgress(total, total, '上传完成！');
+        const commitRes = await fetch(`${API}/git/commits/${baseCommitSha}`, { headers: authHeaders() });
+        if (!commitRes.ok) throw new Error(`获取最新提交失败 (${commitRes.status})`);
+        const baseTreeSha = (await commitRes.json()).tree.sha;
+
+        const treeRes = await fetch(`${API}/git/trees`, {
+            method: 'POST',
+            headers: authHeaders(true),
+            body: JSON.stringify({ base_tree: baseTreeSha, tree: treeItems })
+        });
+        if (!treeRes.ok) {
+            const err = await treeRes.json().catch(() => ({}));
+            throw new Error(`整理文件失败 (${treeRes.status}): ${err.message || ''}`);
+        }
+        const treeData2 = await treeRes.json();
+
+        updateProgress(total, total, '正在保存提交...');
+        const commitCreateRes = await fetch(`${API}/git/commits`, {
+            method: 'POST',
+            headers: authHeaders(true),
+            body: JSON.stringify({
+                message: `批量上传 ${treeItems.length} 个文件 (${new Date().toLocaleString('zh-CN')})`,
+                tree: treeData2.sha,
+                parents: [baseCommitSha]
+            })
+        });
+        if (!commitCreateRes.ok) {
+            const err = await commitCreateRes.json().catch(() => ({}));
+            throw new Error(`保存提交失败 (${commitCreateRes.status}): ${err.message || ''}`);
+        }
+        const newCommit = await commitCreateRes.json();
+
+        const refUpdateRes = await fetch(`${API}/git/refs/heads/${GITHUB_BRANCH}`, {
+            method: 'PATCH',
+            headers: authHeaders(true),
+            body: JSON.stringify({ sha: newCommit.sha, force: false })
+        });
+
+        if (refUpdateRes.ok) {
+            updateProgress(total, total, '上传完成！');
+            return;
+        }
+
+        const err = await refUpdateRes.json().catch(() => ({}));
+        lastErr = `HTTP ${refUpdateRes.status}: ${err.message || '更新分支失败'}`;
+
+        if ([409, 422].includes(refUpdateRes.status) && attempt < MAX_REF_RETRY) {
+            await sleep(700 * attempt);
+            continue;
+        }
+        throw new Error(`更新分支失败 (${lastErr})`);
+    }
+    throw new Error(`更新分支失败 (${lastErr})`);
+}
+
+/* ---------- 文件夹下拉更新 ---------- */
+function updateFolderOptions(dirs) {
+    const select = folderSelect;
+    const prev = select.value;
+    [...select.querySelectorAll('option[data-dynamic]')].forEach(o => o.remove());
+    const staticVals = new Set(['__auto__', '__root__', 'images', 'music', 'videos', '__custom__']);
+    const customOpt = select.querySelector('option[value="__custom__"]');
+    const unique = [...new Set(dirs)].filter(d => d && !staticVals.has(d)).sort((a, b) => a.localeCompare(b, 'zh-CN'));
+    unique.forEach(d => {
+        const o = document.createElement('option');
+        o.value = d;
+        o.textContent = '📁 ' + d;
+        o.dataset.dynamic = '1';
+        select.insertBefore(o, customOpt);
+    });
+    if (prev && [...select.options].some(o => o.value === prev)) {
+        select.value = prev;
+    } else {
+        select.value = '__auto__';
+    }
+    onFolderSelectChange();
 }
 
 /* ---------- 图库 ---------- */
 async function loadGallery() {
     const gallery = document.getElementById('gallery');
     if (!token) {
-        gallery.innerHTML = '<p style="color:#999; grid-column: 1/-1; text-align:center; font-size:13px;">输入钥匙后就能看到图库啦~</p>';
+        gallery.innerHTML = '<p style="color:#999; text-align:center; font-size:13px;">输入钥匙后就能看到图库啦~</p>';
         return;
     }
-    gallery.innerHTML = '<p style="color:#999; grid-column: 1/-1; text-align:center; font-size:13px;">正在加载中...</p>';
+    gallery.innerHTML = '<p style="color:#999; text-align:center; font-size:13px;">正在加载中...</p>';
     try {
-        const res = await fetch(`${API}/contents/?ref=${GITHUB_BRANCH}`, { headers: authHeaders() });
-        if (!res.ok) throw new Error('获取失败，请检查 Token 权限');
-        const data = await res.json();
+        const treeData = await fetchRepoTree();
+        if (treeData.truncated) showToast('仓库文件太多，图库可能显示不全', true);
+        const tree = treeData.tree || [];
 
         const lrcMap = {};
-        data.forEach(item => {
-            if (item.type === 'file' && /\.lrc$/i.test(item.name)) {
-                lrcMap[item.name.replace(/\.lrc$/i, '').toLowerCase()] = item;
+        const folderDirs = new Set();
+        tree.forEach(t => {
+            if (t.type === 'blob') {
+                const dir = t.path.includes('/') ? t.path.slice(0, t.path.lastIndexOf('/')) : '';
+                if (dir) folderDirs.add(dir);
             }
         });
+        updateFolderOptions([...folderDirs]);
 
-        const files = data.filter(item =>
-            item.type === 'file' &&
-            item.name !== 'index.html' &&
-            item.name !== 'README.md' &&
-            !item.name.startsWith('.') &&
-            !/\.lrc$/i.test(item.name)
-        );
+        const files = [];
+        tree.forEach(t => {
+            if (t.type !== 'blob') return;
+            if (t.path === 'index.html' || t.path === 'README.md' || t.path === 'CNAME') return;
+            const segs = t.path.split('/');
+            if (segs.some(seg => seg.startsWith('.'))) return;
+            if (/\.lrc$/i.test(t.path)) {
+                const key = t.path.replace(/\.lrc$/i, '').toLowerCase();
+                lrcMap[key] = { path: t.path, sha: t.sha, rawUrl: rawUrl(t.path) };
+                return;
+            }
+            files.push(t);
+        });
 
         gallery.innerHTML = '';
         if (!files.length) {
-            gallery.innerHTML = '<p style="color:#999; grid-column: 1/-1; text-align:center; font-size:13px;">空空如也，快去传点图吧~</p>';
+            gallery.innerHTML = '<p style="color:#999; text-align:center; font-size:13px;">空空如也，快去传点图吧~</p>';
             return;
         }
 
-        files.forEach(file => {
-            const isImg = /\.(jpg|jpeg|png|gif|webp|svg|bmp|ico)$/i.test(file.name);
-            const isAudio = /\.(mp3|wav|m4a|ogg|flac|aac)$/i.test(file.name);
-            const isVideo = /\.(mp4|webm|mov)$/i.test(file.name);
-            const rawUrl = file.download_url;
-            const displayUrl = BASE_URL + encodeURIComponent(file.name);
+        const groups = new Map();
+        files.forEach(f => {
+            const dir = f.path.includes('/') ? f.path.slice(0, f.path.lastIndexOf('/')) : '';
+            if (!groups.has(dir)) groups.set(dir, []);
+            groups.get(dir).push(f);
+        });
 
-            const baseName = file.name.replace(/\.[^.]+$/, '').toLowerCase();
-            const lrcFile = isAudio ? lrcMap[baseName] : null;
+        const dirs = [...groups.keys()].sort((a, b) => {
+            if (a === '' && b !== '') return 1;
+            if (a !== '' && b === '') return -1;
+            return a.localeCompare(b, 'zh-CN');
+        });
 
-            const card = document.createElement('div');
-            card.className = 'card';
+        dirs.forEach(dir => {
+            const groupFiles = groups.get(dir).sort((a, b) => a.path.localeCompare(b.path, 'zh-CN'));
+            const section = document.createElement('div');
+            section.className = 'folder-section';
+            if (collapseState[dir]) section.classList.add('collapsed');
 
-            let previewHtml = '';
-            if (isImg) previewHtml = `<img src="${rawUrl}" loading="lazy">`;
-            else if (isAudio) previewHtml = `<audio controls src="${rawUrl}"></audio>`;
-            else if (isVideo) previewHtml = `<video controls src="${rawUrl}"></video>`;
-            else previewHtml = `<span style="font-size:30px;">📄</span>`;
+            const title = dir === '' ? '🏠 根目录' : '📁 ' + dir;
+            const header = document.createElement('div');
+            header.className = 'folder-header';
+            header.innerHTML = `<span class="folder-title">${escapeHtml(title)}</span><span class="folder-count">${groupFiles.length}</span><span class="folder-arrow">▾</span>`;
+            header.addEventListener('click', () => {
+                collapseState[dir] = !collapseState[dir];
+                section.classList.toggle('collapsed', !!collapseState[dir]);
+            });
 
-            card.innerHTML = `
-                <div class="preview">${previewHtml}</div>
-                ${lrcFile ? '<div class="lyrics-box"></div>' : ''}
-                <div class="info">
-                    <div class="filename" title="${escapeHtml(file.name)}">${escapeHtml(file.name)}</div>
-                    <input type="text" class="link-input" value="${escapeHtml(displayUrl)}" readonly>
-                    <div class="actions">
-                        <button class="btn-copy">复制</button>
-                        <button class="btn-danger">删除</button>
+            const grid = document.createElement('div');
+            grid.className = 'grid';
+
+            groupFiles.forEach(file => {
+                const name = file.path.split('/').pop();
+                const isImg = /\.(jpg|jpeg|png|gif|webp|svg|bmp|ico)$/i.test(name);
+                const isAudio = /\.(mp3|wav|m4a|ogg|flac|aac)$/i.test(name);
+                const isVideo = /\.(mp4|webm|mov)$/i.test(name);
+                const rUrl = rawUrl(file.path);
+                const pUrl = pagesUrl(file.path);
+
+                const baseKey = file.path.replace(/\.[^./]+$/, '').toLowerCase();
+                const lrcInfo = isAudio ? lrcMap[baseKey] : null;
+
+                const card = document.createElement('div');
+                card.className = 'card';
+
+                let previewHtml = '';
+                if (isImg) previewHtml = `<img src="${rUrl}" loading="lazy">`;
+                else if (isAudio) previewHtml = `<audio controls src="${rUrl}"></audio>`;
+                else if (isVideo) previewHtml = `<video controls src="${rUrl}"></video>`;
+                else previewHtml = `<span style="font-size:30px;">📄</span>`;
+
+                card.innerHTML = `
+                    <div class="preview">${previewHtml}</div>
+                    ${lrcInfo ? '<div class="lyrics-box"></div>' : ''}
+                    <div class="info">
+                        <div class="filename" title="${escapeHtml(file.path)}">${escapeHtml(name)}</div>
+                        <input type="text" class="link-input" value="${escapeHtml(pUrl)}" readonly>
+                        <div class="actions">
+                            <button class="btn-copy">复制</button>
+                            <button class="btn-danger">删除</button>
+                        </div>
                     </div>
-                </div>
-            `;
+                `;
 
-            card.querySelector('.btn-copy').addEventListener('click', () => copyText(displayUrl));
-            card.querySelector('.btn-danger').addEventListener('click', () =>
-                deleteFile(file.name, file.sha, lrcFile ? lrcFile.name : null, lrcFile ? lrcFile.sha : null)
-            );
-            card.querySelector('.link-input').addEventListener('click', function () { this.select(); });
+                card.querySelector('.btn-copy').addEventListener('click', () => copyText(pUrl));
+                card.querySelector('.btn-danger').addEventListener('click', () =>
+                    deleteFile(file.path, file.sha, lrcInfo ? lrcInfo.path : null, lrcInfo ? lrcInfo.sha : null)
+                );
+                card.querySelector('.link-input').addEventListener('click', function () { this.select(); });
 
-            // 音频同步歌词
-            if (isAudio && lrcFile) {
-                const audio = card.querySelector('audio');
-                const box = card.querySelector('.lyrics-box');
-                let lrcLines = null;
-                let currentIdx = -1;
+                if (isAudio && lrcInfo) {
+                    const audio = card.querySelector('audio');
+                    const box = card.querySelector('.lyrics-box');
+                    let lrcLines = null;
+                    let currentIdx = -1;
 
-                const initLyrics = async () => {
-                    if (lrcLines) return;
-                    try {
-                        const text = await fetchLrcText(lrcFile.download_url);
-                        lrcLines = parseLrc(text);
-                        if (!lrcLines.length) { box.style.display = 'none'; return; }
-                        box.style.display = 'block';
-                        box.innerHTML = '';
-                        lrcLines.forEach((l, idx) => {
-                            const div = document.createElement('div');
-                            div.className = 'lyrics-line';
-                            div.dataset.idx = idx;
-                            div.textContent = l.text;
-                            box.appendChild(div);
-                        });
-                    } catch {
-                        box.style.display = 'none';
-                    }
-                };
-
-                audio.addEventListener('play', initLyrics);
-                audio.addEventListener('timeupdate', () => {
-                    if (!lrcLines) return;
-                    const t = audio.currentTime;
-                    let idx = -1;
-                    for (let i = 0; i < lrcLines.length; i++) {
-                        if (lrcLines[i].time <= t + 0.15) idx = i;
-                        else break;
-                    }
-                    if (idx !== currentIdx) {
-                        currentIdx = idx;
-                        const linesEl = box.querySelectorAll('.lyrics-line');
-                        linesEl.forEach((el, i) => el.classList.toggle('active', i === idx));
-                        const active = box.querySelector('.lyrics-line.active');
-                        if (active) {
-                            const target = active.offsetTop - box.clientHeight / 2 + active.clientHeight / 2;
-                            box.scrollTo({ top: Math.max(0, target), behavior: 'smooth' });
+                    const initLyrics = async () => {
+                        if (lrcLines) return;
+                        try {
+                            const text = await fetchLrcText(lrcInfo.rawUrl);
+                            lrcLines = parseLrc(text);
+                            if (!lrcLines.length) { box.style.display = 'none'; return; }
+                            box.style.display = 'block';
+                            box.innerHTML = '';
+                            lrcLines.forEach((l, idx) => {
+                                const div = document.createElement('div');
+                                div.className = 'lyrics-line';
+                                div.dataset.idx = idx;
+                                div.textContent = l.text;
+                                box.appendChild(div);
+                            });
+                        } catch {
+                            box.style.display = 'none';
                         }
-                    }
-                });
-            }
+                    };
 
-            gallery.appendChild(card);
+                    audio.addEventListener('play', initLyrics);
+                    audio.addEventListener('timeupdate', () => {
+                        if (!lrcLines) return;
+                        const t = audio.currentTime;
+                        let idx = -1;
+                        for (let i = 0; i < lrcLines.length; i++) {
+                            if (lrcLines[i].time <= t + 0.15) idx = i;
+                            else break;
+                        }
+                        if (idx !== currentIdx) {
+                            currentIdx = idx;
+                            const linesEl = box.querySelectorAll('.lyrics-line');
+                            linesEl.forEach((el, i) => el.classList.toggle('active', i === idx));
+                            const active = box.querySelector('.lyrics-line.active');
+                            if (active) {
+                                const target = active.offsetTop - box.clientHeight / 2 + active.clientHeight / 2;
+                                box.scrollTo({ top: Math.max(0, target), behavior: 'smooth' });
+                            }
+                        }
+                    });
+                }
+
+                grid.appendChild(card);
+            });
+
+            section.appendChild(header);
+            section.appendChild(grid);
+            gallery.appendChild(section);
         });
     } catch (err) {
-        gallery.innerHTML = `<p style="color:#ff6b6b; grid-column: 1/-1; text-align:center; font-size:13px;">${escapeHtml(err.message)}</p>`;
+        gallery.innerHTML = `<p style="color:#ff6b6b; text-align:center; font-size:13px;">${escapeHtml(err.message)}</p>`;
     }
 }
 
@@ -678,11 +995,11 @@ function fallbackCopy(text) {
     document.body.removeChild(ta);
 }
 
-async function deleteOne(name, sha) {
-    const res = await fetch(`${API}/contents/${encodeURIComponent(name)}`, {
+async function deleteOne(path, sha) {
+    const res = await fetch(`${API}/contents/${encodePath(path)}`, {
         method: 'DELETE',
         headers: authHeaders(true),
-        body: JSON.stringify({ message: `删除了 ${name}`, sha, branch: GITHUB_BRANCH })
+        body: JSON.stringify({ message: `删除了 ${path}`, sha, branch: GITHUB_BRANCH })
     });
     if (!res.ok) {
         const err = await res.json().catch(() => ({}));
@@ -690,12 +1007,14 @@ async function deleteOne(name, sha) {
     }
 }
 
-async function deleteFile(name, sha, lrcName, lrcSha) {
-    if (!confirm(`真的不要 ${name} 了吗？${lrcName ? '\n会同时删除歌词文件 ' + lrcName : ''}`)) return;
+async function deleteFile(path, sha, lrcPath, lrcSha) {
+    if (!confirm(`真的不要 ${path} 了吗？${lrcPath ? '\n会同时删除歌词 ' + lrcPath : ''}`)) return;
     showToast('正在删除...');
     try {
-        await deleteOne(name, sha);
-        if (lrcName && lrcSha) await deleteOne(lrcName, lrcSha);
+        await deleteOne(path, sha);
+        if (lrcPath && lrcSha) {
+            try { await deleteOne(lrcPath, lrcSha); } catch {}
+        }
         showToast('已经删掉啦');
         loadGallery();
     } catch (e) {
@@ -703,6 +1022,7 @@ async function deleteFile(name, sha, lrcName, lrcSha) {
     }
 }
 
+onFolderSelectChange();
 if (token) loadGallery();
 </script>
 </body>
