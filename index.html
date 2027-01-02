@@ -5,119 +5,110 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>喵喵图床 🐾</title>
 <style>
-:root {
-    --pink: #ff9a9e;
-    --pink-light: #fecfef;
-    --purple: #a18cd1;
-    --text: #5a4b5c;
-    --bg: #fdf6f9;
-    --white: #ffffff;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; font-family: "PingFang SC", "Microsoft YaHei", sans-serif; }
-body { background: var(--bg); color: var(--text); padding-bottom: 30px; -webkit-tap-highlight-color: transparent; }
-body.has-batch-bar { padding-bottom: 135px; }
-header { background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%); padding: 25px 20px; text-align: center; border-radius: 0 0 30px 30px; box-shadow: 0 6px 20px rgba(255, 154, 158, 0.3); color: #fff; }
-header h1 { font-size: 24px; margin-bottom: 5px; text-shadow: 1px 1px 2px rgba(0,0,0,0.1); }
-header p { font-size: 13px; opacity: 0.9; }
-.container { padding: 15px; max-width: 600px; margin: 0 auto; }
-.panel { background: var(--white); border-radius: 20px; padding: 18px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); margin-bottom: 15px; border: 2px solid #fff; }
-.input-group { display: flex; gap: 10px; margin-top: 10px; }
-input[type="password"] { flex: 1; padding: 12px; border: 2px solid var(--pink-light); border-radius: 12px; outline: none; font-size: 14px; color: var(--text); }
-input[type="password"]:focus { border-color: var(--pink); }
-button { background: linear-gradient(135deg, var(--pink) 0%, var(--purple) 100%); color: white; border: none; padding: 12px 20px; border-radius: 12px; font-weight: bold; font-size: 14px; transition: 0.2s; box-shadow: 0 4px 10px rgba(161, 140, 209, 0.3); }
-button:active { transform: scale(0.95); }
-.drop-zone { border: 2px dashed var(--pink-light); border-radius: 20px; padding: 30px 15px; text-align: center; background: #fffafb; transition: 0.2s; cursor: pointer; }
-.drop-zone.dragging { border-color: var(--pink); background: #fff0f5; transform: scale(0.99); }
-.drop-zone p { margin-bottom: 10px; color: var(--pink); font-weight: bold; }
-.drop-zone span { font-size: 12px; color: #999; }
-.folder-controls { display: flex; flex-direction: column; gap: 10px; }
-.folder-row { display: flex; align-items: center; gap: 8px; }
-.folder-label { font-size: 13px; font-weight: bold; color: var(--purple); flex-shrink: 0; }
-.folder-row select { flex: 1; padding: 10px; border: 2px solid var(--pink-light); border-radius: 12px; outline: none; font-size: 13px; color: var(--text); background: #fff; min-width: 0; }
-.folder-row select:focus { border-color: var(--pink); }
-.custom-folder-input { width: 100%; padding: 10px; border: 2px solid var(--pink-light); border-radius: 12px; font-size: 13px; color: var(--text); outline: none; }
-.custom-folder-input:focus { border-color: var(--pink); }
-.check-row { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text); cursor: pointer; }
-.check-row input { width: 18px; height: 18px; accent-color: var(--purple); }
-.toolbar { display: flex; justify-content: space-between; align-items: center; margin: 20px 0 10px; padding: 0 5px; }
-.toolbar h2 { font-size: 16px; color: var(--purple); }
-.toolbar button { padding: 8px 15px; font-size: 12px; }
-.folder-section { margin-bottom: 16px; }
-.folder-header { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #fff; border-radius: 14px; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.03); border: 1px solid #fce7f3; font-weight: bold; color: var(--purple); font-size: 14px; user-select: none; }
-.folder-header .folder-count { font-size: 11px; color: #bbb; font-weight: normal; }
-.folder-header .folder-arrow { margin-left: auto; font-size: 12px; color: #bbb; transition: transform 0.2s; }
-.folder-section.collapsed .folder-arrow { transform: rotate(-90deg); }
-.folder-section.collapsed .grid { display: none; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 10px; }
-.card { background: var(--white); border-radius: 16px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.05); display: flex; flex-direction: column; border: 1px solid #fce7f3; }
-.preview { height: 120px; background: #fdf6f9; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-.preview img { width: 100%; height: 100%; object-fit: cover; }
-.preview video { width: 100%; height: 100%; object-fit: contain; }
-.preview audio { width: 90%; }
-.lyrics-box { display: none; max-height: 72px; overflow-y: auto; margin: 0 10px 6px; padding: 6px 8px; background: #fffafb; border-radius: 8px; font-size: 11px; line-height: 1.6; color: #aaa; scrollbar-width: thin; }
-.lyrics-line { transition: color 0.2s; }
-.lyrics-line.active { color: var(--purple); font-weight: bold; }
-.info { padding: 10px; display: flex; flex-direction: column; gap: 6px; }
-.filename-row { display: flex; align-items: center; gap: 6px; }
-.card-check { width: 16px; height: 16px; accent-color: var(--purple); flex-shrink: 0; }
-.filename { flex: 1; min-width: 0; font-size: 12px; font-weight: bold; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.link-input { width: 100%; padding: 6px; font-size: 11px; border: 1px solid #fce7f3; border-radius: 8px; color: #888; background: #fdf6f9; }
-.actions { display: flex; gap: 5px; margin-top: 2px; }
-.actions button { flex: 1; padding: 6px 2px; font-size: 11px; border-radius: 8px; box-shadow: none; }
-.btn-danger { background: #ff6b6b; }
-.progress-wrap { margin-top: 14px; display: none; }
-.progress-wrap.show { display: block; }
-.progress-info { display: flex; justify-content: space-between; font-size: 12px; color: var(--purple); font-weight: bold; margin-bottom: 6px; }
-.progress-track { height: 8px; background: #fdf6f9; border-radius: 4px; overflow: hidden; }
-.progress-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--pink), var(--purple)); border-radius: 4px; transition: width 0.3s; }
-.upload-list { margin-top: 10px; max-height: 200px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; }
-.upload-item { display: flex; justify-content: space-between; align-items: center; font-size: 11px; padding: 5px 8px; background: #fffafb; border-radius: 8px; gap: 6px; }
-.upload-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.upload-state { margin-left: 8px; font-weight: bold; flex-shrink: 0; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.state-pending { color: #bbb; }
-.state-uploading { color: var(--purple); }
-.state-done { color: #4caf50; }
-.state-skipped { color: #8a7f9a; }
-.state-error { color: #ff6b6b; }
-
-.batch-bar { position: fixed; left: 12px; right: 12px; bottom: 12px; background: rgba(255,255,255,0.98); border: 2px solid var(--pink-light); border-radius: 18px; padding: 10px 12px; box-shadow: 0 8px 24px rgba(161,140,209,0.28); z-index: 1050; display: none; flex-direction: column; gap: 8px; }
-.batch-bar.show { display: flex; }
-.batch-top { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: bold; color: var(--purple); }
-.batch-top #batchCount { flex: 1; }
-.batch-top .link-btn { background: none; color: var(--purple); box-shadow: none; padding: 3px 6px; font-size: 12px; }
-.batch-actions { display: flex; gap: 8px; }
-.batch-actions button { flex: 1; padding: 10px 8px; font-size: 13px; }
-
-.modal-mask { position: fixed; inset: 0; background: rgba(90,75,92,0.38); display: none; align-items: center; justify-content: center; z-index: 3000; padding: 20px; }
-.modal-mask.show { display: flex; }
-.modal-card { background: #fff; border-radius: 20px; padding: 18px; width: 100%; max-width: 420px; box-shadow: 0 12px 32px rgba(0,0,0,0.15); display: flex; flex-direction: column; gap: 12px; }
-.modal-row { display: flex; align-items: center; gap: 8px; }
-.modal-row select { flex: 1; padding: 10px; border: 2px solid var(--pink-light); border-radius: 12px; outline: none; font-size: 13px; color: var(--text); background: #fff; min-width: 0; }
-.modal-actions { display: flex; gap: 10px; margin-top: 2px; }
-.modal-actions button { flex: 1; padding: 10px; }
-.btn-cancel { background: #eee; color: #666; box-shadow: none; }
-
-.toast { position: fixed; bottom: 40px; left: 50%; transform: translateX(-50%) translateY(20px); background: rgba(255, 154, 158, 0.95); color: white; padding: 10px 20px; border-radius: 20px; font-size: 14px; font-weight: bold; opacity: 0; transition: 0.3s; pointer-events: none; z-index: 2000; box-shadow: 0 4px 15px rgba(255, 154, 158, 0.4); max-width: 85%; text-align: center; word-break: break-word; }
-.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-body.has-batch-bar .toast { bottom: 135px; }
+:root{--pink:#ff9a9e;--pink-light:#fecfef;--purple:#a18cd1;--text:#5a4b5c;--bg:#fdf6f9;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+body{background:var(--bg);color:var(--text);padding-bottom:30px;-webkit-tap-highlight-color:transparent}
+body.has-batch-bar{padding-bottom:135px}
+header{background:linear-gradient(135deg,#ff9a9e 0%,#fecfef 99%);padding:25px 20px;text-align:center;border-radius:0 0 30px 30px;box-shadow:0 6px 20px rgba(255,154,158,.3);color:#fff}
+header h1{font-size:24px;margin-bottom:5px;text-shadow:1px 1px 2px rgba(0,0,0,.1)}
+header p{font-size:13px;opacity:.9}
+.container{padding:15px;max-width:600px;margin:0 auto}
+.panel{background:var(--white);border-radius:20px;padding:18px;box-shadow:0 4px 15px rgba(0,0,0,.03);margin-bottom:15px;border:2px solid #fff}
+.input-group{display:flex;gap:10px;margin-top:10px}
+input[type="password"]{flex:1;padding:12px;border:2px solid var(--pink-light);border-radius:12px;outline:none;font-size:14px;color:var(--text)}
+input[type="password"]:focus{border-color:var(--pink)}
+button{background:linear-gradient(135deg,var(--pink) 0%,var(--purple) 100%);color:#fff;border:none;padding:12px 20px;border-radius:12px;font-weight:bold;font-size:14px;transition:.2s;box-shadow:0 4px 10px rgba(161,140,209,.3)}
+button:active{transform:scale(.95)}
+.drop-zone{border:2px dashed var(--pink-light);border-radius:20px;padding:30px 15px;text-align:center;background:#fffafb;transition:.2s;cursor:pointer}
+.drop-zone.dragging{border-color:var(--pink);background:#fff0f5;transform:scale(.99)}
+.drop-zone p{margin-bottom:10px;color:var(--pink);font-weight:bold}
+.drop-zone span{font-size:12px;color:#999}
+.folder-controls{display:flex;flex-direction:column;gap:10px}
+.folder-row{display:flex;align-items:center;gap:8px}
+.folder-label{font-size:13px;font-weight:bold;color:var(--purple);flex-shrink:0}
+.folder-row select{flex:1;padding:10px;border:2px solid var(--pink-light);border-radius:12px;outline:none;font-size:13px;color:var(--text);background:#fff;min-width:0}
+.folder-row select:focus{border-color:var(--pink)}
+.custom-folder-input{width:100%;padding:10px;border:2px solid var(--pink-light);border-radius:12px;font-size:13px;color:var(--text);outline:none}
+.custom-folder-input:focus{border-color:var(--pink)}
+.check-row{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text);cursor:pointer;line-height:1.4}
+.check-row input{width:18px;height:18px;accent-color:var(--purple);flex-shrink:0}
+.toolbar{display:flex;justify-content:space-between;align-items:center;margin:20px 0 10px;padding:0 5px}
+.toolbar h2{font-size:16px;color:var(--purple)}
+.toolbar button{padding:8px 15px;font-size:12px}
+.folder-section{margin-bottom:16px}
+.folder-header{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#fff;border-radius:14px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.03);border:1px solid #fce7f3;font-weight:bold;color:var(--purple);font-size:14px;user-select:none}
+.folder-header .folder-count{font-size:11px;color:#bbb;font-weight:normal}
+.folder-header .folder-arrow{margin-left:auto;font-size:12px;color:#bbb;transition:transform .2s}
+.folder-section.collapsed .folder-arrow{transform:rotate(-90deg)}
+.folder-section.collapsed .grid{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:10px}
+.card{background:var(--white);border-radius:16px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.05);display:flex;flex-direction:column;border:1px solid #fce7f3}
+.preview{height:120px;background:#fdf6f9;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.preview img{width:100%;height:100%;object-fit:cover}
+.preview video{width:100%;height:100%;object-fit:contain}
+.preview audio{width:90%}
+.lyrics-box{display:none;max-height:72px;overflow-y:auto;margin:0 10px 6px;padding:6px 8px;background:#fffafb;border-radius:8px;font-size:11px;line-height:1.6;color:#aaa;scrollbar-width:thin}
+.lyrics-line{transition:color .2s}
+.lyrics-line.active{color:var(--purple);font-weight:bold}
+.info{padding:10px;display:flex;flex-direction:column;gap:6px}
+.filename-row{display:flex;align-items:center;gap:6px}
+.card-check{width:16px;height:16px;accent-color:var(--purple);flex-shrink:0}
+.filename{flex:1;min-width:0;font-size:12px;font-weight:bold;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.link-input{width:100%;padding:6px;font-size:11px;border:1px solid #fce7f3;border-radius:8px;color:#888;background:#fdf6f9}
+.actions{display:flex;gap:5px;margin-top:2px}
+.actions button{flex:1;padding:6px 2px;font-size:11px;border-radius:8px;box-shadow:none}
+.btn-danger{background:#ff6b6b}
+.progress-wrap{margin-top:14px;display:none}
+.progress-wrap.show{display:block}
+.progress-info{display:flex;justify-content:space-between;font-size:12px;color:var(--purple);font-weight:bold;margin-bottom:6px;gap:8px}
+.progress-track{height:8px;background:#fdf6f9;border-radius:4px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--purple));border-radius:4px;transition:width .3s}
+.upload-list{margin-top:10px;max-height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:5px}
+.upload-item{display:flex;justify-content:space-between;align-items:center;font-size:11px;padding:5px 8px;background:#fffafb;border-radius:8px;gap:6px}
+.upload-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.upload-state{margin-left:8px;font-weight:bold;flex-shrink:0;max-width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.state-pending{color:#bbb}
+.state-uploading{color:var(--purple)}
+.state-done{color:#4caf50}
+.state-skipped{color:#8a7f9a}
+.state-error{color:#ff6b6b}
+.queue-hint{font-size:11px;color:#bbb;text-align:center;padding:4px}
+.batch-bar{position:fixed;left:12px;right:12px;bottom:12px;background:rgba(255,255,255,.98);border:2px solid var(--pink-light);border-radius:18px;padding:10px 12px;box-shadow:0 8px 24px rgba(161,140,209,.28);z-index:1050;display:none;flex-direction:column;gap:8px}
+.batch-bar.show{display:flex}
+.batch-top{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:bold;color:var(--purple)}
+.batch-top #batchCount{flex:1}
+.batch-top .link-btn{background:none;color:var(--purple);box-shadow:none;padding:3px 6px;font-size:12px}
+.batch-actions{display:flex;gap:8px}
+.batch-actions button{flex:1;padding:10px 8px;font-size:13px}
+.modal-mask{position:fixed;inset:0;background:rgba(90,75,92,.38);display:none;align-items:center;justify-content:center;z-index:3000;padding:20px}
+.modal-mask.show{display:flex}
+.modal-card{background:#fff;border-radius:20px;padding:18px;width:100%;max-width:420px;box-shadow:0 12px 32px rgba(0,0,0,.15);display:flex;flex-direction:column;gap:12px}
+.modal-row{display:flex;align-items:center;gap:8px}
+.modal-row select{flex:1;padding:10px;border:2px solid var(--pink-light);border-radius:12px;outline:none;font-size:13px;color:var(--text);background:#fff;min-width:0}
+.modal-actions{display:flex;gap:10px;margin-top:2px}
+.modal-actions button{flex:1;padding:10px}
+.btn-cancel{background:#eee;color:#666;box-shadow:none}
+.toast{position:fixed;bottom:40px;left:50%;transform:translateX(-50%) translateY(20px);background:rgba(255,154,158,.95);color:#fff;padding:10px 20px;border-radius:20px;font-size:14px;font-weight:bold;opacity:0;transition:.3s;pointer-events:none;z-index:2000;box-shadow:0 4px 15px rgba(255,154,158,.4);max-width:85%;text-align:center;word-break:break-word}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+body.has-batch-bar .toast{bottom:135px}
 </style>
 </head>
 <body>
 <header>
     <h1>🐱 喵喵图床</h1>
-    <p>批量上传 · 文件夹分类 · 自动去重 · 批量移动删除</p>
+    <p>队列批量上传 · 高质量压缩 · 文件夹分类 · 批量移动删除</p>
 </header>
 
 <div class="container">
     <div class="panel">
-        <label style="font-size: 13px; font-weight: bold; color: var(--purple);">🔑 输入 GitHub 钥匙 (Token)</label>
+        <label style="font-size:13px;font-weight:bold;color:var(--purple);">🔑 输入 GitHub 钥匙 (Token)</label>
         <div class="input-group">
             <input type="password" id="tokenInput" placeholder="ghp_...">
             <button onclick="saveToken()">保存</button>
         </div>
     </div>
 
-    <div class="panel" style="padding: 14px;">
+    <div class="panel" style="padding:14px;">
         <div class="folder-controls">
             <div class="folder-row">
                 <span class="folder-label">📁 存放位置</span>
@@ -132,19 +123,20 @@ body.has-batch-bar .toast { bottom: 135px; }
             </div>
             <input type="text" id="customFolderInput" class="custom-folder-input" style="display:none" placeholder="输入文件夹名，如 旅行/2024（留空=根目录）">
             <label class="check-row"><input type="checkbox" id="skipDuplicates" checked> 跳过重复内容（防止重复上传）</label>
+            <label class="check-row"><input type="checkbox" id="compressImages" checked> 高质量压缩 JPEG（分辨率不变，质量92%，体积小很多；PNG/GIF不压缩）</label>
         </div>
     </div>
 
-    <div class="panel" style="padding: 10px;">
+    <div class="panel" style="padding:10px;">
         <div class="drop-zone" id="dropZone">
-            <div style="font-size: 30px; margin-bottom: 5px;">☁️</div>
+            <div style="font-size:30px;margin-bottom:5px;">☁️</div>
             <p>点我选文件，或者拖进来</p>
-            <span>批量上传：图片 / 音频 / 视频 / 同名LRC歌词</span>
-            <input type="file" id="fileInput" multiple accept="image/*,audio/*,video/*,.lrc,text/plain" style="display: none;">
+            <span>支持批量队列：可连续添加，图片/音频/视频/同名LRC</span>
+            <input type="file" id="fileInput" multiple accept="image/*,audio/*,video/*,.lrc,text/plain" style="display:none;">
         </div>
         <div class="progress-wrap" id="progressWrap">
             <div class="progress-info">
-                <span id="progressText">准备中...</span>
+                <span id="progressText">队列空闲</span>
                 <span id="progressCount">0 / 0</span>
             </div>
             <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
@@ -173,7 +165,7 @@ body.has-batch-bar .toast { bottom: 135px; }
 
 <div class="modal-mask" id="moveModal">
     <div class="modal-card">
-        <h3 id="moveModalTitle" style="font-size: 16px; color: var(--purple);">移动到文件夹</h3>
+        <h3 id="moveModalTitle" style="font-size:16px;color:var(--purple);">移动到文件夹</h3>
         <div class="modal-row">
             <span class="folder-label">目标位置</span>
             <select id="moveFolderSelect">
@@ -193,1175 +185,182 @@ body.has-batch-bar .toast { bottom: 135px; }
 <div id="toast" class="toast"></div>
 
 <script>
-const GITHUB_USER = 'Lnyc1634';
-const GITHUB_REPO = 'zcx';
-const GITHUB_BRANCH = 'main';
-const BASE_URL = `https://${GITHUB_USER}.github.io/${GITHUB_REPO}/`;
-const API = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}`;
-const BLOB_CONCURRENCY = 10;
-const MAX_FILE_SIZE = 25 * 1024 * 1024;
-const MAX_REF_RETRY = 4;
-const BIG_FILE_THRESHOLD = 8 * 1024 * 1024;
-
-let token = localStorage.getItem('gh_token') || '';
-const tokenInput = document.getElementById('tokenInput');
-if (token) tokenInput.value = token;
-let isUploading = false;
-let collapseState = {};
-
-let repoBlobMap = new Map();
-let lrcMap = {};
-let knownDirs = new Set();
-let allGalleryPaths = [];
-let selectedPaths = new Set();
-let moveTargetPaths = [];
-
-const folderSelect = document.getElementById('folderSelect');
-const customFolderInput = document.getElementById('customFolderInput');
-const skipDuplicatesEl = document.getElementById('skipDuplicates');
-
-function authHeaders(json) {
-    const h = { 'Authorization': `token ${token}` };
-    if (json) h['Content-Type'] = 'application/json';
-    return h;
-}
-
-function escapeHtml(str) {
-    return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-
-function showToast(msg, isError) {
-    const toast = document.getElementById('toast');
-    toast.textContent = msg;
-    toast.style.background = isError ? 'rgba(255, 107, 107, 0.95)' : 'rgba(255, 154, 158, 0.95)';
-    toast.classList.add('show');
-    clearTimeout(showToast._t);
-    showToast._t = setTimeout(() => toast.classList.remove('show'), 5000);
-}
-
-function saveToken() {
-    const val = tokenInput.value.trim();
-    if (!val) return showToast('钥匙不能为空哦~', true);
-    token = val;
-    localStorage.setItem('gh_token', token);
-    showToast('钥匙保存成功！');
-    loadGallery();
-}
-
-function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
-
-function encodePath(path) {
-    return path.split('/').map(encodeURIComponent).join('/');
-}
-function rawUrl(path) {
-    return `https://raw.githubusercontent.com/${GITHUB_USER}/${GITHUB_REPO}/${GITHUB_BRANCH}/${encodePath(path)}`;
-}
-function pagesUrl(path) {
-    return `https://${GITHUB_USER}.github.io/${GITHUB_REPO}/${encodePath(path)}`;
-}
-
-function sanitizeFolder(v) {
-    return String(v || '').trim().replace(/\\/g, '/').split('/')
-        .map(x => x.trim())
-        .filter(x => x && x !== '.' && x !== '..')
-        .map(x => x.replace(/[<>:"|?*\u0000-\u001f]/g, '_'))
-        .join('/');
-}
-
-function autoClassifyDir(fileName) {
-    if (/\.(jpg|jpeg|png|gif|webp|svg|bmp|ico)$/i.test(fileName)) return 'images';
-    if (/\.(mp3|wav|m4a|ogg|flac|aac)$/i.test(fileName)) return 'music';
-    if (/\.(mp4|webm|mov)$/i.test(fileName)) return 'videos';
-    if (/\.lrc$/i.test(fileName)) return 'music';
-    return '';
-}
-
-function onFolderSelectChange() {
-    const isCustom = folderSelect.value === '__custom__';
-    customFolderInput.style.display = isCustom ? 'block' : 'none';
-    if (isCustom) customFolderInput.focus();
-}
-folderSelect.addEventListener('change', onFolderSelectChange);
-
-function getTargetFolder() {
-    const val = folderSelect.value;
-    if (val === '__auto__') return { auto: true, folder: '' };
-    if (val === '__root__') return { auto: false, folder: '' };
-    if (val === '__custom__') return { auto: false, folder: sanitizeFolder(customFolderInput.value) };
-    return { auto: false, folder: sanitizeFolder(val) };
-}
-
-/* ---------- 大文件并发限制 ---------- */
-let bigActive = 0;
-const bigQueue = [];
-function acquireBig() {
-    if (bigActive < 2) { bigActive++; return Promise.resolve(); }
-    return new Promise(resolve => bigQueue.push(resolve));
-}
-function releaseBig() {
-    if (bigQueue.length) {
-        const resolve = bigQueue.shift();
-        resolve();
-    } else {
-        bigActive = Math.max(0, bigActive - 1);
-    }
-}
-
-/* ---------- 读取工具 ---------- */
-function arrayBufferToBase64(buffer) {
-    const bytes = new Uint8Array(buffer);
-    let binary = '';
-    const chunk = 0x8000;
-    for (let i = 0; i < bytes.length; i += chunk) {
-        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
-    }
-    return btoa(binary);
-}
-
-function readFileText(file) {
-    return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => {
-            const buf = reader.result;
-            let text = new TextDecoder('utf-8').decode(buf);
-            if (text.includes('\uFFFD')) {
-                try { text = new TextDecoder('gbk').decode(buf); } catch {}
-            }
-            resolve(text.replace(/^\uFEFF/, ''));
-        };
-        reader.onerror = () => reject(new Error('读取歌词失败'));
-        reader.readAsArrayBuffer(file);
-    });
-}
-
-async function fetchLrcText(url) {
-    const res = await fetch(url);
-    const buf = await res.arrayBuffer();
-    let text = new TextDecoder('utf-8').decode(buf);
-    if (text.includes('\uFFFD')) {
-        try { text = new TextDecoder('gbk').decode(buf); } catch {}
-    }
-    return text.replace(/^\uFEFF/, '');
-}
-
-async function gitBlobSha(bytes) {
-    if (!crypto || !crypto.subtle || !crypto.subtle.digest) return null;
-    try {
-        const prefix = new TextEncoder().encode(`blob ${bytes.byteLength}\0`);
-        const data = new Uint8Array(prefix.length + bytes.byteLength);
-        data.set(prefix, 0);
-        data.set(bytes, prefix.length);
-        const hashBuf = await crypto.subtle.digest('SHA-1', data);
-        const hash = new Uint8Array(hashBuf);
-        let hex = '';
-        for (let i = 0; i < hash.length; i++) hex += hash[i].toString(16).padStart(2, '0');
-        return hex;
-    } catch {
-        return null;
-    }
-}
-
-/* ---------- ID3 歌词内嵌 ---------- */
-function intToSyncsafe(n) {
-    return [(n >> 21) & 0x7f, (n >> 14) & 0x7f, (n >> 7) & 0x7f, n & 0x7f];
-}
-function syncsafeToInt(b, o) {
-    return ((b[o] & 0x7f) << 21) | ((b[o+1] & 0x7f) << 14) | ((b[o+2] & 0x7f) << 7) | (b[o+3] & 0x7f);
-}
-function uint32ToBytes(n) {
-    return [(n >>> 24) & 0xff, (n >>> 16) & 0xff, (n >>> 8) & 0xff, n & 0xff];
-}
-function uint32FromBytes(b, o) {
-    return ((b[o] << 24) | (b[o+1] << 16) | (b[o+2] << 8) | b[o+3]) >>> 0;
-}
-function encodeUtf16LEWithBom(str) {
-    const clean = String(str).replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
-    const out = new Uint8Array(2 + clean.length * 2);
-    out[0] = 0xFF; out[1] = 0xFE;
-    for (let i = 0; i < clean.length; i++) {
-        const code = clean.charCodeAt(i);
-        out[2 + i * 2] = code & 0xff;
-        out[2 + i * 2 + 1] = (code >> 8) & 0xff;
-    }
-    return out;
-}
-
-function embedLrcToMp3(arrayBuffer, lrcText) {
-    const bytes = new Uint8Array(arrayBuffer);
-    let verMajor = 3;
-    let existingFrames = [];
-    let audioStart = 0;
-
-    if (bytes.length >= 10 && bytes[0] === 0x49 && bytes[1] === 0x44 && bytes[2] === 0x33) {
-        verMajor = bytes[3] || 3;
-        const flags = bytes[5];
-        const tagSize = syncsafeToInt(bytes, 6);
-        const hasFooter = (flags & 0x10) ? 10 : 0;
-        const dataEnd = Math.min(bytes.length, 10 + tagSize);
-        audioStart = Math.min(bytes.length, 10 + tagSize + hasFooter);
-
-        if (verMajor < 3) {
-            verMajor = 3;
-            existingFrames = [];
-        } else {
-            let pos = 10;
-            if (flags & 0x40) {
-                if (verMajor === 3) {
-                    const extSize = uint32FromBytes(bytes, pos);
-                    pos += 4 + extSize;
-                } else {
-                    const extSize = syncsafeToInt(bytes, pos);
-                    pos += extSize;
-                }
-            }
-            while (pos + 10 <= dataEnd) {
-                if (bytes[pos] === 0) break;
-                const id = String.fromCharCode(bytes[pos], bytes[pos+1], bytes[pos+2], bytes[pos+3]);
-                if (!/^[A-Z0-9]{4}$/.test(id)) break;
-                const fSize = verMajor === 4 ? syncsafeToInt(bytes, pos + 4) : uint32FromBytes(bytes, pos + 4);
-                const fTotal = 10 + fSize;
-                if (pos + fTotal > dataEnd) break;
-                if (id !== 'USLT' && id !== 'SYLT') {
-                    existingFrames.push(bytes.subarray(pos, pos + fTotal));
-                }
-                pos += fTotal;
-            }
-        }
-    }
-
-    const lyricsBytes = encodeUtf16LEWithBom(lrcText);
-    const desc = new Uint8Array([0xFF, 0xFE, 0x00, 0x00]);
-    const body = new Uint8Array(1 + 3 + desc.length + lyricsBytes.length);
-    let p = 0;
-    body[p++] = 0x01;
-    body[p++] = 0x7A; body[p++] = 0x68; body[p++] = 0x6F;
-    body.set(desc, p); p += desc.length;
-    body.set(lyricsBytes, p);
-
-    const frameHead = new Uint8Array(10);
-    frameHead.set([0x55, 0x53, 0x4C, 0x54], 0);
-    const sizeBytes = verMajor === 4 ? intToSyncsafe(body.length) : uint32ToBytes(body.length);
-    frameHead.set(sizeBytes, 4);
-    const usltFrame = new Uint8Array(10 + body.length);
-    usltFrame.set(frameHead, 0);
-    usltFrame.set(body, 10);
-
-    const framesTotal = existingFrames.reduce((a, b) => a + b.length, 0) + usltFrame.length;
-    const header = new Uint8Array(10);
-    header.set([0x49, 0x44, 0x33, verMajor, 0, 0], 0);
-    header.set(intToSyncsafe(framesTotal), 6);
-
-    const audio = bytes.subarray(audioStart);
-    const out = new Uint8Array(10 + framesTotal + audio.length);
-    out.set(header, 0);
-    let off = 10;
-    for (const f of existingFrames) { out.set(f, off); off += f.length; }
-    out.set(usltFrame, off); off += usltFrame.length;
-    out.set(audio, off);
-    return out.buffer;
-}
-
-async function getFinalBytes(s) {
-    let buf = await s.file.arrayBuffer();
-    if (s.embedLrc && /\.mp3$/i.test(s.file.name)) {
-        buf = embedLrcToMp3(buf, s.embedLrc);
-    }
-    return buf;
-}
-
-/* ---------- LRC 解析 ---------- */
-function parseLrc(lrcText) {
-    const lines = String(lrcText).split(/\r?\n/);
-    const result = [];
-    const timeReg = /\[(\d{1,2}):(\d{2})(?:[.:](\d{1,3}))?\]/g;
-    for (const raw of lines) {
-        const text = raw.replace(timeReg, '').trim();
-        if (!text) continue;
-        timeReg.lastIndex = 0;
-        let m;
-        while ((m = timeReg.exec(raw)) !== null) {
-            const min = parseInt(m[1], 10);
-            const sec = parseInt(m[2], 10);
-            let ms = 0;
-            if (m[3]) ms = parseInt(m[3].padEnd(3, '0').slice(0, 3), 10);
-            result.push({ time: min * 60 + sec + ms / 1000, text });
-        }
-    }
-    result.sort((a, b) => a.time - b.time);
-    return result;
-}
-
-/* ---------- 仓库树 ---------- */
-async function fetchRepoTree() {
-    const res = await fetch(`${API}/git/trees/${GITHUB_BRANCH}?recursive=1`, { headers: authHeaders() });
-    if (!res.ok) {
-        if (res.status === 401) throw new Error('Token 不对或过期了');
-        if (res.status === 404) throw new Error('找不到仓库或分支');
-        throw new Error(`获取文件列表失败 (${res.status})`);
-    }
-    return res.json();
-}
-
-/* ---------- blob 上传 ---------- */
-async function createBlob(base64) {
-    let lastMsg = '';
-    for (let attempt = 1; attempt <= 3; attempt++) {
-        const res = await fetch(`${API}/git/blobs`, {
-            method: 'POST',
-            headers: authHeaders(true),
-            body: JSON.stringify({ content: base64, encoding: 'base64' })
-        });
-        if (res.ok) return (await res.json()).sha;
-        const err = await res.json().catch(() => ({}));
-        lastMsg = err.message || `HTTP ${res.status}`;
-        const isRateLimit = /rate limit/i.test(lastMsg);
-        if ((res.status === 429 || res.status >= 500 || (res.status === 403 && isRateLimit)) && attempt < 3) {
-            await sleep(900 * attempt);
-            continue;
-        }
-        throw new Error(lastMsg);
-    }
-    throw new Error(lastMsg || '上传失败');
-}
-
-/* ---------- 通用 Tree 操作（移动/删除），冲突自动重试 ---------- */
-async function applyTreeOps(ops, message) {
-    let lastErr = '';
-    for (let attempt = 1; attempt <= MAX_REF_RETRY; attempt++) {
-        const refRes = await fetch(`${API}/git/ref/heads/${GITHUB_BRANCH}`, { headers: authHeaders() });
-        if (!refRes.ok) {
-            if (refRes.status === 401) throw new Error('Token 不对或过期了');
-            if (refRes.status === 404) throw new Error('找不到仓库或分支');
-            throw new Error(`获取分支失败 (${refRes.status})`);
-        }
-        const baseCommitSha = (await refRes.json()).object.sha;
-
-        const commitRes = await fetch(`${API}/git/commits/${baseCommitSha}`, { headers: authHeaders() });
-        if (!commitRes.ok) throw new Error(`获取最新提交失败 (${commitRes.status})`);
-        const baseTreeSha = (await commitRes.json()).tree.sha;
-
-        const treeRes = await fetch(`${API}/git/trees`, {
-            method: 'POST',
-            headers: authHeaders(true),
-            body: JSON.stringify({ base_tree: baseTreeSha, tree: ops })
-        });
-        if (!treeRes.ok) {
-            const err = await treeRes.json().catch(() => ({}));
-            throw new Error(`整理文件失败 (${treeRes.status}): ${err.message || ''}`);
-        }
-        const treeData = await treeRes.json();
-
-        const commitCreateRes = await fetch(`${API}/git/commits`, {
-            method: 'POST',
-            headers: authHeaders(true),
-            body: JSON.stringify({
-                message,
-                tree: treeData.sha,
-                parents: [baseCommitSha]
-            })
-        });
-        if (!commitCreateRes.ok) {
-            const err = await commitCreateRes.json().catch(() => ({}));
-            throw new Error(`保存提交失败 (${commitCreateRes.status}): ${err.message || ''}`);
-        }
-        const newCommit = await commitCreateRes.json();
-
-        const refUpdateRes = await fetch(`${API}/git/refs/heads/${GITHUB_BRANCH}`, {
-            method: 'PATCH',
-            headers: authHeaders(true),
-            body: JSON.stringify({ sha: newCommit.sha, force: false })
-        });
-
-        if (refUpdateRes.ok) return;
-
-        const err = await refUpdateRes.json().catch(() => ({}));
-        lastErr = `HTTP ${refUpdateRes.status}: ${err.message || '更新分支失败'}`;
-
-        if ([409, 422].includes(refUpdateRes.status) && attempt < MAX_REF_RETRY) {
-            await sleep(700 * attempt);
-            continue;
-        }
-        throw new Error(`更新分支失败 (${lastErr})`);
-    }
-    throw new Error(`更新分支失败 (${lastErr})`);
-}
-
-/* ---------- 拖拽 / 选择 ---------- */
-const dropZone = document.getElementById('dropZone');
-const fileInput = document.getElementById('fileInput');
-dropZone.addEventListener('click', () => fileInput.click());
-fileInput.addEventListener('change', (e) => {
-    handleFiles(e.target.files);
-    e.target.value = '';
-});
-['dragenter', 'dragover'].forEach(ev => dropZone.addEventListener(ev, e => {
-    e.preventDefault(); e.stopPropagation();
-    dropZone.classList.add('dragging');
-}));
-['dragleave', 'drop'].forEach(ev => dropZone.addEventListener(ev, e => {
-    e.preventDefault(); e.stopPropagation();
-    dropZone.classList.remove('dragging');
-}));
-dropZone.addEventListener('drop', e => {
-    if (e.dataTransfer && e.dataTransfer.files.length) handleFiles(e.dataTransfer.files);
-});
-
-window.addEventListener('beforeunload', e => {
-    if (isUploading) {
-        e.preventDefault();
-        e.returnValue = '';
-    }
-});
-
-/* ---------- 进度 ---------- */
-function renderQueue(state) {
-    const list = document.getElementById('uploadList');
-    list.innerHTML = '';
-    state.forEach(s => {
-        const item = document.createElement('div');
-        item.className = 'upload-item';
-        let text = '等待中', cls = 'state-pending';
-        if (s.status === 'uploading') { text = '上传中...'; cls = 'state-uploading'; }
-        else if (s.status === 'done') {
-            if (s.embedLrc) text = '✓ 完成(内嵌歌词)';
-            else if (s.overwrite) text = '✓ 完成(覆盖)';
-            else text = '✓ 完成';
-            cls = 'state-done';
-        }
-        else if (s.status === 'skipped') { text = '⏭ 跳过(重复)'; cls = 'state-skipped'; }
-        else if (s.status === 'error') { text = '✗ ' + (s.error || '失败'); cls = 'state-error'; }
-        item.title = (s.path || s.file.name) + (s.skipReason ? '\n' + s.skipReason : '') + (s.error ? '\n' + s.error : '');
-        item.innerHTML = `<span class="upload-name">${escapeHtml(s.path || s.file.name)}</span><span class="upload-state ${cls}">${escapeHtml(text)}</span>`;
-        list.appendChild(item);
-    });
-}
-
-function updateProgress(done, total, text) {
-    if (text) document.getElementById('progressText').textContent = text;
-    document.getElementById('progressCount').textContent = `${done} / ${total}`;
-    document.getElementById('progressFill').style.width = total ? `${(done / total) * 100}%` : '0%';
-}
-
-/* ---------- 批量上传 ---------- */
-async function handleFiles(fileList) {
-    if (isUploading) return showToast('正在处理中，稍等一下~', true);
-    if (!token) return showToast('请先在上面输入钥匙！', true);
-
-    let files = Array.from(fileList).filter(f =>
-        f.name !== 'index.html' &&
-        f.name !== 'README.md' &&
-        f.name !== 'CNAME' &&
-        !f.name.startsWith('.')
-    );
-    if (!files.length) return;
-
-    const tooBig = files.filter(f => f.size > MAX_FILE_SIZE);
-    if (tooBig.length) {
-        showToast(`${tooBig[0].name} 超过 25MB，已跳过`, true);
-        files = files.filter(f => f.size <= MAX_FILE_SIZE);
-        if (!files.length) return;
-    }
-
-    const lrcFiles = files.filter(f => /\.lrc$/i.test(f.name));
-    const lrcTextMap = {};
-    for (const lf of lrcFiles) {
-        try {
-            lrcTextMap[lf.name.replace(/\.lrc$/i, '').toLowerCase()] = await readFileText(lf);
-        } catch {}
-    }
-
-    const target = getTargetFolder();
-    const pathSeen = new Map();
-    const state = files.map(f => {
-        let dir = target.auto ? autoClassifyDir(f.name) : target.folder;
-        const path = dir ? `${dir}/${f.name}` : f.name;
-        let embedLrc = null;
-        if (/\.mp3$/i.test(f.name)) {
-            const base = f.name.replace(/\.mp3$/i, '').toLowerCase();
-            if (lrcTextMap[base]) embedLrc = lrcTextMap[base];
-        }
-        const dup = pathSeen.has(path);
-        if (!dup) pathSeen.set(path, f.name);
-        return {
-            file: f,
-            path,
-            status: dup ? 'error' : 'pending',
-            error: dup ? '同批次路径重复' : null,
-            sha: null,
-            embedLrc,
-            skipReason: null,
-            overwrite: false
-        };
-    });
-
-    const wrap = document.getElementById('progressWrap');
-    wrap.classList.add('show');
-    renderQueue(state);
-    updateProgress(0, state.length, '正在准备上传...');
-
-    isUploading = true;
-    let batchError = null;
-    try {
-        await uploadBatch(state, skipDuplicatesEl.checked);
-    } catch (e) {
-        batchError = e;
-    }
-    isUploading = false;
-
-    if (batchError) {
-        state.forEach(s => {
-            if (s.status === 'done' || s.status === 'pending' || s.status === 'uploading') {
-                s.status = 'error';
-                s.error = '上传失败';
-            }
-        });
-        renderQueue(state);
-    }
-
-    await loadGallery();
-
-    if (batchError) {
-        showToast(batchError.message || '上传失败', true);
-    } else {
-        const ok = state.filter(s => s.status === 'done').length;
-        const skipped = state.filter(s => s.status === 'skipped').length;
-        const fail = state.filter(s => s.status === 'error').length;
-        if (fail === 0 && skipped === 0) showToast(`全部 ${ok} 个文件上传成功！🎉`);
-        else if (fail === 0 && ok === 0) showToast(`全部 ${skipped} 个都是重复内容，已跳过`);
-        else if (fail === 0) showToast(`成功 ${ok} 个，跳过 ${skipped} 个（重复）`);
-        else showToast(`成功 ${ok}，跳过 ${skipped}，失败 ${fail}`, true);
-    }
-
-    setTimeout(() => {
-        if (state.every(s => s.status === 'done' || s.status === 'skipped')) {
-            wrap.classList.remove('show');
-        }
-    }, 4500);
-}
-
-async function uploadBatch(state, skipDup) {
-    const total = state.length;
-
-    const treeData = await fetchRepoTree();
-    const existingBySha = new Map();
-    const existingByPath = new Map();
-    (treeData.tree || []).forEach(t => {
-        if (t.type === 'blob') {
-            existingByPath.set(t.path, t);
-            if (!existingBySha.has(t.sha)) existingBySha.set(t.sha, t.path);
-        }
-    });
-    if (treeData.truncated) showToast('仓库文件太多，去重可能不完整', true);
-
-    const batchShaMap = new Map();
-    let next = 0, finished = 0;
-    updateProgress(0, total, '正在上传文件...');
-
-    const run = async () => {
-        while (next < total) {
-            const i = next++;
-            const s = state[i];
-            if (s.status === 'error') {
-                finished++;
-                updateProgress(finished, total, '正在上传文件...');
-                continue;
-            }
-            s.status = 'uploading';
-            renderQueue(state);
-
-            const isBig = s.file.size > BIG_FILE_THRESHOLD;
-            let bigAcquired = false;
-            try {
-                if (isBig) {
-                    await acquireBig();
-                    bigAcquired = true;
-                }
-
-                const finalBuf = await getFinalBytes(s);
-                const bytes = new Uint8Array(finalBuf);
-                const sha = await gitBlobSha(bytes);
-
-                if (skipDup) {
-                    let skipMsg = null;
-                    if (sha) {
-                        const exPath = existingBySha.get(sha);
-                        if (exPath) {
-                            skipMsg = exPath === s.path ? `已存在：${exPath}` : `内容重复：已有 ${exPath}`;
-                        } else if (batchShaMap.has(sha)) {
-                            skipMsg = `与本次上传的 ${batchShaMap.get(sha)} 重复`;
-                        }
-                    } else {
-                        const ex = existingByPath.get(s.path);
-                        if (ex && typeof ex.size === 'number' && ex.size === bytes.byteLength) {
-                            skipMsg = `已存在：${s.path}`;
-                        }
-                    }
-                    if (skipMsg) {
-                        s.status = 'skipped';
-                        s.skipReason = skipMsg;
-                        finished++;
-                        updateProgress(finished, total, '正在上传文件...');
-                        renderQueue(state);
-                        continue;
-                    }
-                    if (sha && !batchShaMap.has(sha)) batchShaMap.set(sha, s.path);
-                }
-
-                const base64 = arrayBufferToBase64(finalBuf);
-                const blobSha = await createBlob(base64);
-                s.sha = blobSha;
-                s.status = 'done';
-                const ex = existingByPath.get(s.path);
-                if (ex && ex.sha !== blobSha) s.overwrite = true;
-            } catch (e) {
-                s.status = 'error';
-                s.error = e.message || '上传失败';
-            } finally {
-                if (bigAcquired) releaseBig();
-            }
-
-            finished++;
-            updateProgress(finished, total, '正在上传文件...');
-            renderQueue(state);
-        }
-    };
-    await Promise.all(Array.from({ length: Math.min(BLOB_CONCURRENCY, total) }, run));
-
-    const okItems = state.filter(s => s.status === 'done');
-    if (!okItems.length) return;
-
-    const treeItems = okItems.map(s => ({
-        path: s.path,
-        mode: '100644',
-        type: 'blob',
-        sha: s.sha
-    }));
-
-    let lastErr = '';
-    for (let attempt = 1; attempt <= MAX_REF_RETRY; attempt++) {
-        updateProgress(total, total, attempt === 1 ? '正在整理文件...' : `正在重试保存 (${attempt}/${MAX_REF_RETRY})...`);
-
-        const refRes = await fetch(`${API}/git/ref/heads/${GITHUB_BRANCH}`, { headers: authHeaders() });
-        if (!refRes.ok) {
-            if (refRes.status === 401) throw new Error('Token 不对或过期了');
-            if (refRes.status === 404) throw new Error('找不到仓库或分支');
-            throw new Error(`获取分支失败 (${refRes.status})`);
-        }
-        const baseCommitSha = (await refRes.json()).object.sha;
-
-        const commitRes = await fetch(`${API}/git/commits/${baseCommitSha}`, { headers: authHeaders() });
-        if (!commitRes.ok) throw new Error(`获取最新提交失败 (${commitRes.status})`);
-        const baseTreeSha = (await commitRes.json()).tree.sha;
-
-        const treeRes = await fetch(`${API}/git/trees`, {
-            method: 'POST',
-            headers: authHeaders(true),
-            body: JSON.stringify({ base_tree: baseTreeSha, tree: treeItems })
-        });
-        if (!treeRes.ok) {
-            const err = await treeRes.json().catch(() => ({}));
-            throw new Error(`整理文件失败 (${treeRes.status}): ${err.message || ''}`);
-        }
-        const treeData2 = await treeRes.json();
-
-        updateProgress(total, total, '正在保存提交...');
-        const commitCreateRes = await fetch(`${API}/git/commits`, {
-            method: 'POST',
-            headers: authHeaders(true),
-            body: JSON.stringify({
-                message: `批量上传 ${treeItems.length} 个文件 (${new Date().toLocaleString('zh-CN')})`,
-                tree: treeData2.sha,
-                parents: [baseCommitSha]
-            })
-        });
-        if (!commitCreateRes.ok) {
-            const err = await commitCreateRes.json().catch(() => ({}));
-            throw new Error(`保存提交失败 (${commitCreateRes.status}): ${err.message || ''}`);
-        }
-        const newCommit = await commitCreateRes.json();
-
-        const refUpdateRes = await fetch(`${API}/git/refs/heads/${GITHUB_BRANCH}`, {
-            method: 'PATCH',
-            headers: authHeaders(true),
-            body: JSON.stringify({ sha: newCommit.sha, force: false })
-        });
-
-        if (refUpdateRes.ok) {
-            updateProgress(total, total, '上传完成！');
-            return;
-        }
-
-        const err = await refUpdateRes.json().catch(() => ({}));
-        lastErr = `HTTP ${refUpdateRes.status}: ${err.message || '更新分支失败'}`;
-
-        if ([409, 422].includes(refUpdateRes.status) && attempt < MAX_REF_RETRY) {
-            await sleep(700 * attempt);
-            continue;
-        }
-        throw new Error(`更新分支失败 (${lastErr})`);
-    }
-    throw new Error(`更新分支失败 (${lastErr})`);
-}
-
-/* ---------- 上传文件夹下拉 ---------- */
-function updateFolderOptions(dirs) {
-    const select = folderSelect;
-    const prev = select.value;
-    [...select.querySelectorAll('option[data-dynamic]')].forEach(o => o.remove());
-    const staticVals = new Set(['__auto__', '__root__', 'images', 'music', 'videos', '__custom__']);
-    const customOpt = select.querySelector('option[value="__custom__"]');
-    const unique = [...new Set(dirs)].filter(d => d && !staticVals.has(d)).sort((a, b) => a.localeCompare(b, 'zh-CN'));
-    unique.forEach(d => {
-        const o = document.createElement('option');
-        o.value = d;
-        o.textContent = '📁 ' + d;
-        o.dataset.dynamic = '1';
-        select.insertBefore(o, customOpt);
-    });
-    if (prev && [...select.options].some(o => o.value === prev)) {
-        select.value = prev;
-    } else {
-        select.value = '__auto__';
-    }
-    onFolderSelectChange();
-}
+const GITHUB_USER='Lnyc1634';
+const GITHUB_REPO='zcx';
+const GITHUB_BRANCH='main';
+const BASE_URL=`https://${GITHUB_USER}.github.io/${GITHUB_REPO}/`;
+const API=`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}`;
+const MAX_FILE_SIZE=25*1024*1024;
+const MAX_REF_RETRY=4;
+const BIG_FILE_THRESHOLD=8*1024*1024;
+const BATCH_SIZE=40;
+const BATCH_MAX_BYTES=50*1024*1024;
+const INITIAL_CONCURRENCY=8;
+const MIN_CONCURRENCY=2;
+
+let token=localStorage.getItem('gh_token')||'';
+const tokenInput=document.getElementById('tokenInput');
+if(token)tokenInput.value=token;
+
+let isUploading=false;
+let queueProcessing=false;
+let uploadQueue=[];
+let currentBatchItems=[];
+let queueStats={total:0,done:0,skipped:0,error:0};
+let repoExistingBySha=new Map();
+let repoExistingByPath=new Map();
+let repoTreeLoaded=false;
+let concurrency=INITIAL_CONCURRENCY;
+let collapseState={};
+
+let bigActive=0;const bigQueue=[];
+function acquireBig(){if(bigActive<2){bigActive++;return Promise.resolve()}return new Promise(r=>bigQueue.push(r))}
+function releaseBig(){if(bigQueue.length){const r=bigQueue.shift();r()}else bigActive=Math.max(0,bigActive-1)}
+
+let compressActive=0;const compressQueue=[];
+function acquireCompress(){if(compressActive<2){compressActive++;return Promise.resolve()}return new Promise(r=>compressQueue.push(r))}
+function releaseCompress(){if(compressQueue.length){const r=compressQueue.shift();r()}else compressActive=Math.max(0,compressActive-1)}
+
+let wakeLock=null;
+async function acquireWakeLock(){try{if('wakeLock' in navigator)wakeLock=await navigator.wakeLock.request('screen')}catch{}}
+function releaseWakeLock(){try{if(wakeLock)wakeLock.release()}catch{}wakeLock=null}
+
+let repoBlobMap=new Map();
+let lrcMap={};
+let knownDirs=new Set();
+let allGalleryPaths=[];
+let selectedPaths=new Set();
+let moveTargetPaths=[];
+
+const folderSelect=document.getElementById('folderSelect');
+const customFolderInput=document.getElementById('customFolderInput');
+const skipDuplicatesEl=document.getElementById('skipDuplicates');
+const compressImagesEl=document.getElementById('compressImages');
+
+function authHeaders(json){const h={'Authorization':`token ${token}`};if(json)h['Content-Type']='application/json';return h}
+function escapeHtml(str){return String(str).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showToast(msg,isError){const t=document.getElementById('toast');t.textContent=msg;t.style.background=isError?'rgba(255,107,107,.95)':'rgba(255,154,158,.95)';t.classList.add('show');clearTimeout(showToast._t);showToast._t=setTimeout(()=>t.classList.remove('show'),5000)}
+function saveToken(){const v=tokenInput.value.trim();if(!v)return showToast('钥匙不能为空哦~',true);token=v;localStorage.setItem('gh_token',token);showToast('钥匙保存成功！');loadGallery()}
+function sleep(ms){return new Promise(r=>setTimeout(r,ms))}
+function encodePath(p){return p.split('/').map(encodeURIComponent).join('/')}
+function rawUrl(p){return `https://raw.githubusercontent.com/${GITHUB_USER}/${GITHUB_REPO}/${GITHUB_BRANCH}/${encodePath(p)}`}
+function pagesUrl(p){return `https://${GITHUB_USER}.github.io/${GITHUB_REPO}/${encodePath(p)}`}
+function sanitizeFolder(v){return String(v||'').trim().replace(/\\/g,'/').split('/').map(x=>x.trim()).filter(x=>x&&x!=='.'&&x!=='..').map(x=>x.replace(/[<>:"|?*\u0000-\u001f]/g,'_')).join('/')}
+function autoClassifyDir(name){if(/\.(jpg|jpeg|png|gif|webp|svg|bmp|ico)$/i.test(name))return 'images';if(/\.(mp3|wav|m4a|ogg|flac|aac)$/i.test(name))return 'music';if(/\.(mp4|webm|mov)$/i.test(name))return 'videos';if(/\.lrc$/i.test(name))return 'music';return ''}
+function onFolderSelectChange(){const c=folderSelect.value==='__custom__';customFolderInput.style.display=c?'block':'none';if(c)customFolderInput.focus()}
+folderSelect.addEventListener('change',onFolderSelectChange);
+function getTargetFolder(){const v=folderSelect.value;if(v==='__auto__')return{auto:true,folder:''};if(v==='__root__')return{auto:false,folder:''};if(v==='__custom__')return{auto:false,folder:sanitizeFolder(customFolderInput.value)};return{auto:false,folder:sanitizeFolder(v)}}
+
+function arrayBufferToBase64(buffer){const bytes=new Uint8Array(buffer);let binary='';const chunk=0x8000;for(let i=0;i<bytes.length;i+=chunk){binary+=String.fromCharCode.apply(null,bytes.subarray(i,i+chunk))}return btoa(binary)}
+function readFileText(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>{const buf=reader.result;let text=new TextDecoder('utf-8').decode(buf);if(text.includes('\uFFFD')){try{text=new TextDecoder('gbk').decode(buf)}catch{}}resolve(text.replace(/^\uFEFF/,''))};reader.onerror=()=>reject(new Error('读取歌词失败'));reader.readAsArrayBuffer(file)})}
+async function fetchLrcText(url){const res=await fetch(url);const buf=await res.arrayBuffer();let text=new TextDecoder('utf-8').decode(buf);if(text.includes('\uFFFD')){try{text=new TextDecoder('gbk').decode(buf)}catch{}}return text.replace(/^\uFEFF/,'')}
+async function gitBlobSha(bytes){if(!crypto||!crypto.subtle||!crypto.subtle.digest)return null;try{const prefix=new TextEncoder().encode(`blob ${bytes.byteLength}\0`);const data=new Uint8Array(prefix.length+bytes.byteLength);data.set(prefix,0);data.set(bytes,prefix.length);const hashBuf=await crypto.subtle.digest('SHA-1',data);const hash=new Uint8Array(hashBuf);let hex='';for(let i=0;i<hash.length;i++)hex+=hash[i].toString(16).padStart(2,'0');return hex}catch{return null}}
+
+function intToSyncsafe(n){return[(n>>21)&0x7f,(n>>14)&0x7f,(n>>7)&0x7f,n&0x7f]}
+function syncsafeToInt(b,o){return((b[o]&0x7f)<<21)|((b[o+1]&0x7f)<<14)|((b[o+2]&0x7f)<<7)|(b[o+3]&0x7f)}
+function uint32ToBytes(n){return[(n>>>24)&0xff,(n>>>16)&0xff,(n>>>8)&0xff,n&0xff]}
+function uint32FromBytes(b,o){return((b[o]<<24)|(b[o+1]<<16)|(b[o+2]<<8)|b[o+3])>>>0}
+function encodeUtf16LEWithBom(str){const clean=String(str).replace(/^\uFEFF/,'').replace(/\r\n/g,'\n');const out=new Uint8Array(2+clean.length*2);out[0]=0xFF;out[1]=0xFE;for(let i=0;i<clean.length;i++){const code=clean.charCodeAt(i);out[2+i*2]=code&0xff;out[2+i*2+1]=(code>>8)&0xff}return out}
+function embedLrcToMp3(arrayBuffer,lrcText){const bytes=new Uint8Array(arrayBuffer);let verMajor=3;let existingFrames=[];let audioStart=0;if(bytes.length>=10&&bytes[0]===0x49&&bytes[1]===0x44&&bytes[2]===0x33){verMajor=bytes[3]||3;const flags=bytes[5];const tagSize=syncsafeToInt(bytes,6);const hasFooter=(flags&0x10)?10:0;const dataEnd=Math.min(bytes.length,10+tagSize);audioStart=Math.min(bytes.length,10+tagSize+hasFooter);if(verMajor<3){verMajor=3;existingFrames=[]}else{let pos=10;if(flags&0x40){if(verMajor===3){const extSize=uint32FromBytes(bytes,pos);pos+=4+extSize}else{const extSize=syncsafeToInt(bytes,pos);pos+=extSize}}while(pos+10<=dataEnd){if(bytes[pos]===0)break;const id=String.fromCharCode(bytes[pos],bytes[pos+1],bytes[pos+2],bytes[pos+3]);if(!/^[A-Z0-9]{4}$/.test(id))break;const fSize=verMajor===4?syncsafeToInt(bytes,pos+4):uint32FromBytes(bytes,pos+4);const fTotal=10+fSize;if(pos+fTotal>dataEnd)break;if(id!=='USLT'&&id!=='SYLT')existingFrames.push(bytes.subarray(pos,pos+fTotal));pos+=fTotal}}}const lyricsBytes=encodeUtf16LEWithBom(lrcText);const desc=new Uint8Array([0xFF,0xFE,0x00,0x00]);const body=new Uint8Array(1+3+desc.length+lyricsBytes.length);let p=0;body[p++]=0x01;body[p++]=0x7A;body[p++]=0x68;body[p++]=0x6F;body.set(desc,p);p+=desc.length;body.set(lyricsBytes,p);const frameHead=new Uint8Array(10);frameHead.set([0x55,0x53,0x4C,0x54],0);const sizeBytes=verMajor===4?intToSyncsafe(body.length):uint32ToBytes(body.length);frameHead.set(sizeBytes,4);const usltFrame=new Uint8Array(10+body.length);usltFrame.set(frameHead,0);usltFrame.set(body,10);const framesTotal=existingFrames.reduce((a,b)=>a+b.length,0)+usltFrame.length;const header=new Uint8Array(10);header.set([0x49,0x44,0x33,verMajor,0,0],0);header.set(intToSyncsafe(framesTotal),6);const audio=bytes.subarray(audioStart);const out=new Uint8Array(10+framesTotal+audio.length);out.set(header,0);let off=10;for(const f of existingFrames){out.set(f,off);off+=f.length}out.set(usltFrame,off);off+=usltFrame.length;out.set(audio,off);return out.buffer}
+function parseLrc(lrcText){const lines=String(lrcText).split(/\r?\n/);const result=[];const timeReg=/\[(\d{1,2}):(\d{2})(?:[.:](\d{1,3}))?\]/g;for(const raw of lines){const text=raw.replace(timeReg,'').trim();if(!text)continue;timeReg.lastIndex=0;let m;while((m=timeReg.exec(raw))!==null){const min=parseInt(m[1],10);const sec=parseInt(m[2],10);let ms=0;if(m[3])ms=parseInt(m[3].padEnd(3,'0').slice(0,3),10);result.push({time:min*60+sec+ms/1000,text})}}result.sort((a,b)=>a.time-b.time);return result}
+
+async function fetchRepoTree(){const res=await fetch(`${API}/git/trees/${GITHUB_BRANCH}?recursive=1`,{headers:authHeaders()});if(!res.ok){if(res.status===401)throw new Error('Token 不对或过期了');if(res.status===404)throw new Error('找不到仓库或分支');throw new Error(`获取文件列表失败 (${res.status})`)}return res.json()}
+
+async function createBlobAdaptive(base64){let lastMsg='';for(let attempt=1;attempt<=6;attempt++){const res=await fetch(`${API}/git/blobs`,{method:'POST',headers:authHeaders(true),body:JSON.stringify({content:base64,encoding:'base64'})});if(res.ok)return(await res.json()).sha;const err=await res.json().catch(()=>({}));lastMsg=err.message||`HTTP ${res.status}`;const rateLimit=res.status===429||((res.status===403||res.status===429)&&/rate limit|secondary|abuse/i.test(lastMsg))||res.status>=500;if(rateLimit&&attempt<6){if(res.status===429||/rate limit|secondary|abuse/i.test(lastMsg)){concurrency=Math.max(MIN_CONCURRENCY,Math.floor(concurrency/2))}const delay=Math.min(15000,1000*Math.pow(2,attempt-1))+Math.random()*500;await sleep(delay);continue}throw new Error(lastMsg)}throw new Error(lastMsg||'上传失败')}
+
+async function applyTreeOps(ops,message){let lastErr='';for(let attempt=1;attempt<=MAX_REF_RETRY;attempt++){const refRes=await fetch(`${API}/git/ref/heads/${GITHUB_BRANCH}`,{headers:authHeaders()});if(!refRes.ok){if(refRes.status===401)throw new Error('Token 不对或过期了');if(refRes.status===404)throw new Error('找不到仓库或分支');throw new Error(`获取分支失败 (${refRes.status})`)}const baseCommitSha=(await refRes.json()).object.sha;const commitRes=await fetch(`${API}/git/commits/${baseCommitSha}`,{headers:authHeaders()});if(!commitRes.ok)throw new Error(`获取最新提交失败 (${commitRes.status})`);const baseTreeSha=(await commitRes.json()).tree.sha;const treeRes=await fetch(`${API}/git/trees`,{method:'POST',headers:authHeaders(true),body:JSON.stringify({base_tree:baseTreeSha,tree:ops})});if(!treeRes.ok){const err=await treeRes.json().catch(()=>({}));throw new Error(`整理文件失败 (${treeRes.status}): ${err.message||''}`)}const treeData=await treeRes.json();const commitCreateRes=await fetch(`${API}/git/commits`,{method:'POST',headers:authHeaders(true),body:JSON.stringify({message,tree:treeData.sha,parents:[baseCommitSha]})});if(!commitCreateRes.ok){const err=await commitCreateRes.json().catch(()=>({}));throw new Error(`保存提交失败 (${commitCreateRes.status}): ${err.message||''}`)}const newCommit=await commitCreateRes.json();const refUpdateRes=await fetch(`${API}/git/refs/heads/${GITHUB_BRANCH}`,{method:'PATCH',headers:authHeaders(true),body:JSON.stringify({sha:newCommit.sha,force:false})});if(refUpdateRes.ok)return;const err=await refUpdateRes.json().catch(()=>({}));lastErr=`HTTP ${refUpdateRes.status}: ${err.message||'更新分支失败'}`;if([409,422].includes(refUpdateRes.status)&&attempt<MAX_REF_RETRY){await sleep(700*attempt);continue}throw new Error(`更新分支失败 (${lastErr})`)}throw new Error(`更新分支失败 (${lastErr})`)}
+
+async function compressJpegSafe(file){if(file.size<0.8*1024*1024)return null;if(file.size>20*1024*1024)return null;await acquireCompress();try{let bmp;try{bmp=await createImageBitmap(file,{imageOrientation:'from-image'})}catch{bmp=await createImageBitmap(file)}const canvas=document.createElement('canvas');canvas.width=bmp.width;canvas.height=bmp.height;const ctx=canvas.getContext('2d');ctx.drawImage(bmp,0,0);if(bmp.close)bmp.close();const blob=await new Promise(r=>canvas.toBlob(r,'image/jpeg',0.92));canvas.width=0;canvas.height=0;if(!blob||blob.size>=file.size*0.98)return null;return new File([blob],file.name,{type:'image/jpeg',lastModified:file.lastModified})}catch{return null}finally{releaseCompress()}}
+
+/* ---------- 队列 UI ---------- */
+let renderTimer=null;
+function scheduleRender(){if(renderTimer)return;renderTimer=setTimeout(()=>{renderTimer=null;renderQueue();updateProgressSummary()},120)}
+
+function getPendingCount(){return uploadQueue.filter(x=>x.status==='pending'||x.status==='uploading').length}
+function updateProgressSummary(){const pending=getPendingCount();const processed=queueStats.done+queueStats.skipped+queueStats.error;const total=Math.max(queueStats.total,processed+pending);document.getElementById('progressText').textContent=`剩余 ${pending} · 成功 ${queueStats.done} · 跳过 ${queueStats.skipped} · 失败 ${queueStats.error}`;document.getElementById('progressCount').textContent=`${processed} / ${total}`;document.getElementById('progressFill').style.width=total?`${Math.min(100,(processed/total)*100)}%`:'0%'}
+
+function renderQueue(){const list=document.getElementById('uploadList');const wrap=document.getElementById('progressWrap');if(uploadQueue.length||queueProcessing||currentBatchItems.length)wrap.classList.add('show');const items=currentBatchItems.length?currentBatchItems:uploadQueue.slice(0,40);if(!items.length){list.innerHTML='';updateProgressSummary();return}list.innerHTML='';items.forEach(s=>{const item=document.createElement('div');item.className='upload-item';let text='等待中',cls='state-pending';if(s.status==='uploading'){text='上传中...';cls='state-uploading'}else if(s.status==='done'){let tags=[];if(s.embedLrc)tags.push('内嵌歌词');if(s.compressed)tags.push('压缩');if(s.overwrite)tags.push('覆盖');text='✓ 完成'+(tags.length?`(${tags.join('/')})`:'');cls='state-done'}else if(s.status==='skipped'){text='⏭ 跳过(重复)';cls='state-skipped'}else if(s.status==='error'){text='✗ '+(s.error||'失败');cls='state-error'}item.title=(s.path||s.file.name)+(s.skipReason?'\n'+s.skipReason:'')+(s.error?'\n'+s.error:'');item.innerHTML=`<span class="upload-name">${escapeHtml(s.path||s.file.name)}</span><span class="upload-state ${cls}">${escapeHtml(text)}</span>`;list.appendChild(item)});const pending=getPendingCount();if(!currentBatchItems.length&&pending>items.length){const hint=document.createElement('div');hint.className='queue-hint';hint.textContent=`还有 ${pending-items.length} 个等待中...`;list.appendChild(hint)}updateProgressSummary()}
+
+/* ---------- 入队 ---------- */
+async function enqueueFiles(fileList){if(!token)return showToast('请先在上面输入钥匙！',true);let files=Array.from(fileList).filter(f=>f.name!=='index.html'&&f.name!=='README.md'&&f.name!=='CNAME'&&!f.name.startsWith('.'));if(!files.length)return;const tooBig=files.filter(f=>f.size>MAX_FILE_SIZE);if(tooBig.length){showToast(`${tooBig[0].name} 超过 25MB，已跳过`,true);files=files.filter(f=>f.size<=MAX_FILE_SIZE);if(!files.length)return}
+const lrcFiles=files.filter(f=>/\.lrc$/i.test(f.name));const lrcTextMap={};for(const lf of lrcFiles){try{lrcTextMap[lf.name.replace(/\.lrc$/i,'').toLowerCase()]=await readFileText(lf)}catch{}}
+const target=getTargetFolder();const existingPendingPaths=new Set(uploadQueue.filter(x=>x.status==='pending'||x.status==='uploading').map(x=>x.path));const added=[];let dupSkipped=0;
+for(const f of files){const dir=target.auto?autoClassifyDir(f.name):target.folder;const path=dir?`${dir}/${f.name}`:f.name;let embedLrc=null;if(/\.mp3$/i.test(f.name)){const base=f.name.replace(/\.mp3$/i,'').toLowerCase();if(lrcTextMap[base])embedLrc=lrcTextMap[base]}if(existingPendingPaths.has(path)){dupSkipped++;continue}existingPendingPaths.add(path);added.push({file:f,path,status:'pending',error:null,embedLrc,sha:null,skipReason:null,overwrite:false});queueStats.total++}
+if(dupSkipped)showToast(`跳过 ${dupSkipped} 个队列中已存在的文件`,true);if(!added.length)return;uploadQueue.push(...added);showToast(`已加入队列 ${added.length} 个文件，开始上传...`);document.getElementById('progressWrap').classList.add('show');scheduleRender();if(!queueProcessing)processQueue()}
+
+/* ---------- 队列处理 ---------- */
+async function processQueue(){if(queueProcessing)return;if(!token)return;queueProcessing=true;isUploading=true;await acquireWakeLock();let fatalError=null;try{if(!repoTreeLoaded){showToast('正在读取仓库文件列表...');const treeData=await fetchRepoTree();repoExistingBySha=new Map();repoExistingByPath=new Map();(treeData.tree||[]).forEach(t=>{if(t.type==='blob'){repoExistingByPath.set(t.path,t.sha);if(!repoExistingBySha.has(t.sha))repoExistingBySha.set(t.sha,t.path)}});repoTreeLoaded=true}
+while(true){const pending=uploadQueue.filter(x=>x.status==='pending');if(!pending.length)break;const batch=[];let bytes=0;for(const item of pending){if(batch.length>=BATCH_SIZE)break;if(batch.length&&bytes+item.file.size>BATCH_MAX_BYTES)break;batch.push(item);bytes+=item.file.size}
+currentBatchItems=batch;batch.forEach(x=>x.status='uploading');renderQueue();await processBatch(batch);const set=new Set(batch);uploadQueue=uploadQueue.filter(x=>!set.has(x));currentBatchItems=[];renderQueue()}
+}catch(e){fatalError=e}finally{queueProcessing=false;isUploading=false;releaseWakeLock();currentBatchItems=[];renderQueue();if(!uploadQueue.length)setTimeout(()=>{if(!queueProcessing&&!uploadQueue.length)document.getElementById('progressWrap').classList.remove('show')},6000);showToast(fatalError?'处理失败，正在刷新图库...':'正在刷新图库...');await loadGallery();if(fatalError)showToast(fatalError.message||'队列失败',true);else{const st=queueStats;if(st.error>0)showToast(`累计：成功 ${st.done}，跳过 ${st.skipped}，失败 ${st.error}`,true);else if(st.done||st.skipped)showToast(`累计：成功 ${st.done}，跳过 ${st.skipped} 🎉`)} }}
+
+async function processBatch(batch){const skipDup=skipDuplicatesEl.checked;const compressOn=compressImagesEl.checked;const batchDoneSha=new Map();let next=0;
+const worker=async()=>{while(true){const idx=next++;if(idx>=batch.length)break;const s=batch[idx];let bigAcquired=false;try{let bytes=null;
+if(/\.mp3$/i.test(s.file.name)&&s.embedLrc){const buf=await s.file.arrayBuffer();const out=embedLrcToMp3(buf,s.embedLrc);bytes=new Uint8Array(out)}else if(compressOn&&/\.(jpe?g)$/i.test(s.file.name)){const compressed=await compressJpegSafe(s.file);if(compressed){s.compressed=true;s.originalSize=s.file.size;s.finalSize=compressed.size;bytes=new Uint8Array(await compressed.arrayBuffer())}}
+if(!bytes)bytes=new Uint8Array(await s.file.arrayBuffer());const sha=await gitBlobSha(bytes);
+if(skipDup){let skipMsg=null;if(sha){const exPath=repoExistingBySha.get(sha)||batchDoneSha.get(sha);if(exPath)skipMsg=exPath===s.path?`已存在：${exPath}`:`内容重复：已有 ${exPath}`}if(skipMsg){s.status='skipped';s.skipReason=skipMsg;queueStats.skipped++;scheduleRender();continue}}
+if(bytes.byteLength>BIG_FILE_THRESHOLD){await acquireBig();bigAcquired=true}
+const base64=arrayBufferToBase64(bytes.buffer);const blobSha=await createBlobAdaptive(base64);s.sha=blobSha;s.status='done';queueStats.done++;batchDoneSha.set(blobSha,s.path);const exSha=repoExistingByPath.get(s.path);if(exSha&&exSha!==blobSha)s.overwrite=true
+}catch(e){s.status='error';s.error=e.message||'上传失败';queueStats.error++}finally{if(bigAcquired)releaseBig();scheduleRender()}}};
+const workers=[];const wc=Math.min(concurrency,batch.length);for(let i=0;i<wc;i++)workers.push(worker());await Promise.all(workers);
+const okItems=batch.filter(s=>s.status==='done');if(okItems.length){const treeItems=okItems.map(s=>({path:s.path,mode:'100644',type:'blob',sha:s.sha}));try{await applyTreeOps(treeItems,`批量上传 ${treeItems.length} 个文件 (${new Date().toLocaleString('zh-CN')})`);okItems.forEach(s=>{const oldSha=repoExistingByPath.get(s.path);if(oldSha&&oldSha!==s.sha&&repoExistingBySha.get(oldSha)===s.path)repoExistingBySha.delete(oldSha);repoExistingByPath.set(s.path,s.sha);repoExistingBySha.set(s.sha,s.path)})}catch(e){okItems.forEach(s=>{s.status='error';s.error='保存失败: '+e.message;queueStats.done--;queueStats.error++});scheduleRender();showToast(`本批保存失败: ${e.message}`,true)}}updateProgressSummary()}
+
+/* ---------- 拖拽/选择 ---------- */
+const dropZone=document.getElementById('dropZone');const fileInput=document.getElementById('fileInput');
+dropZone.addEventListener('click',()=>fileInput.click());
+fileInput.addEventListener('change',e=>{enqueueFiles(e.target.files);e.target.value=''});
+['dragenter','dragover'].forEach(ev=>dropZone.addEventListener(ev,e=>{e.preventDefault();e.stopPropagation();dropZone.classList.add('dragging')}));
+['dragleave','drop'].forEach(ev=>dropZone.addEventListener(ev,e=>{e.preventDefault();e.stopPropagation();dropZone.classList.remove('dragging')}));
+dropZone.addEventListener('drop',e=>{if(e.dataTransfer&&e.dataTransfer.files.length)enqueueFiles(e.dataTransfer.files)});
+window.addEventListener('beforeunload',e=>{if(isUploading){e.preventDefault();e.returnValue=''}});
+
+/* ---------- 文件夹下拉 ---------- */
+function updateFolderOptions(dirs){const select=folderSelect;const prev=select.value;[...select.querySelectorAll('option[data-dynamic]')].forEach(o=>o.remove());const staticVals=new Set(['__auto__','__root__','images','music','videos','__custom__']);const customOpt=select.querySelector('option[value="__custom__"]');const unique=[...new Set(dirs)].filter(d=>d&&!staticVals.has(d)).sort((a,b)=>a.localeCompare(b,'zh-CN'));unique.forEach(d=>{const o=document.createElement('option');o.value=d;o.textContent='📁 '+d;o.dataset.dynamic='1';select.insertBefore(o,customOpt)});if(prev&&[...select.options].some(o=>o.value===prev))select.value=prev;else select.value='__auto__';onFolderSelectChange()}
 
 /* ---------- 移动模态 ---------- */
-const moveFolderSelect = document.getElementById('moveFolderSelect');
-const moveCustomInput = document.getElementById('moveCustomInput');
+const moveFolderSelect=document.getElementById('moveFolderSelect');const moveCustomInput=document.getElementById('moveCustomInput');
+function onMoveFolderChange(){const c=moveFolderSelect.value==='__custom__';moveCustomInput.style.display=c?'block':'none';if(c)moveCustomInput.focus()}
+moveFolderSelect.addEventListener('change',onMoveFolderChange);
+function populateMoveFolderSelect(){const prev=moveFolderSelect.value;[...moveFolderSelect.querySelectorAll('option[data-dynamic]')].forEach(o=>o.remove());const customOpt=moveFolderSelect.querySelector('option[value="__custom__"]');const dirsSet=new Set([...knownDirs,'images','music','videos'].filter(Boolean));const dirs=[...dirsSet].sort((a,b)=>a.localeCompare(b,'zh-CN'));dirs.forEach(d=>{const o=document.createElement('option');o.value=d;o.textContent='📁 '+d;o.dataset.dynamic='1';moveFolderSelect.insertBefore(o,customOpt)});if(prev&&[...moveFolderSelect.options].some(o=>o.value===prev))moveFolderSelect.value=prev;else moveFolderSelect.value='__auto__';onMoveFolderChange()}
+function openMoveModal(paths){if(isUploading)return showToast('正在上传队列，稍等一下~',true);if(!paths||!paths.length)return;moveTargetPaths=paths.slice();populateMoveFolderSelect();document.getElementById('moveModalTitle').textContent=`移动 ${paths.length} 个文件到...`;document.getElementById('moveModal').classList.add('show')}
+function closeMoveModal(){document.getElementById('moveModal').classList.remove('show');moveTargetPaths=[]}
+document.getElementById('moveCancelBtn').addEventListener('click',closeMoveModal);
+document.getElementById('moveModal').addEventListener('click',e=>{if(e.target.id==='moveModal')closeMoveModal()});
+async function confirmMove(){if(!moveTargetPaths.length)return closeMoveModal();const selectVal=moveFolderSelect.value;let target;if(selectVal==='__auto__')target={auto:true,folder:''};else if(selectVal==='__root__')target={auto:false,folder:''};else if(selectVal==='__custom__')target={auto:false,folder:sanitizeFolder(moveCustomInput.value)};else target={auto:false,folder:sanitizeFolder(selectVal)};
+const plan=new Map();const addPlan=oldPath=>{if(!oldPath||plan.has(oldPath))return;const filename=oldPath.split('/').pop();const dir=target.auto?autoClassifyDir(filename):target.folder;const newPath=dir?`${dir}/${filename}`:filename;plan.set(oldPath,newPath)};
+moveTargetPaths.forEach(p=>{addPlan(p);if(/\.(mp3|wav|m4a|ogg|flac|aac)$/i.test(p)){const baseKey=p.replace(/\.[^./]+$/,'').toLowerCase();const lrcInfo=lrcMap[baseKey];if(lrcInfo&&lrcInfo.path)addPlan(lrcInfo.path)}});
+const moveEntries=[];const targetSet=new Set();for(const[oldPath,newPath]of plan){if(oldPath===newPath)continue;const sha=repoBlobMap.get(oldPath);if(!sha)continue;moveEntries.push({oldPath,newPath,sha});targetSet.add(newPath)}if(!moveEntries.length){closeMoveModal();return showToast('文件已经在目标文件夹里啦~')}
+const conflicts=[];for(const e of moveEntries){const existingSha=repoBlobMap.get(e.newPath);if(existingSha&&existingSha!==e.sha)conflicts.push(e)}if(conflicts.length){const sample=conflicts.slice(0,3).map(c=>c.newPath).join('\n');const msg=`目标位置已有 ${conflicts.length} 个同名文件：\n${sample}${conflicts.length>3?'\n...':''}\n\n点“确定”覆盖，点“取消”放弃移动`;if(!confirm(msg))return}
+closeMoveModal();isUploading=true;showToast(`正在移动 ${moveEntries.length} 个文件...`);try{const opsByPath=new Map();for(const e of moveEntries){const existingSha=repoBlobMap.get(e.newPath);if(!(existingSha&&existingSha===e.sha))opsByPath.set(e.newPath,{path:e.newPath,mode:'100644',type:'blob',sha:e.sha});if(!targetSet.has(e.oldPath))opsByPath.set(e.oldPath,{path:e.oldPath,mode:'100644',type:'blob',sha:null})}const ops=[...opsByPath.values()];if(!ops.length)showToast('无需移动');else{await applyTreeOps(ops,`移动 ${moveEntries.length} 个文件 (${new Date().toLocaleString('zh-CN')})`);selectedPaths.clear();showToast(`成功移动 ${moveEntries.length} 个文件！🐾`);await loadGallery()}}catch(e){showToast(`移动失败: ${e.message}`,true)}finally{isUploading=false}}
+document.getElementById('moveConfirmBtn').addEventListener('click',confirmMove);
 
-function onMoveFolderChange() {
-    const isCustom = moveFolderSelect.value === '__custom__';
-    moveCustomInput.style.display = isCustom ? 'block' : 'none';
-    if (isCustom) moveCustomInput.focus();
-}
-moveFolderSelect.addEventListener('change', onMoveFolderChange);
-
-function populateMoveFolderSelect() {
-    const prev = moveFolderSelect.value;
-    [...moveFolderSelect.querySelectorAll('option[data-dynamic]')].forEach(o => o.remove());
-    const customOpt = moveFolderSelect.querySelector('option[value="__custom__"]');
-    const dirsSet = new Set([...knownDirs, 'images', 'music', 'videos'].filter(Boolean));
-    const dirs = [...dirsSet].sort((a, b) => a.localeCompare(b, 'zh-CN'));
-    dirs.forEach(d => {
-        const o = document.createElement('option');
-        o.value = d;
-        o.textContent = '📁 ' + d;
-        o.dataset.dynamic = '1';
-        moveFolderSelect.insertBefore(o, customOpt);
-    });
-    if (prev && [...moveFolderSelect.options].some(o => o.value === prev)) {
-        moveFolderSelect.value = prev;
-    } else {
-        moveFolderSelect.value = '__auto__';
-    }
-    onMoveFolderChange();
-}
-
-function openMoveModal(paths) {
-    if (isUploading) return showToast('正在处理中，稍等一下~', true);
-    if (!paths || !paths.length) return;
-    moveTargetPaths = paths.slice();
-    populateMoveFolderSelect();
-    document.getElementById('moveModalTitle').textContent = `移动 ${paths.length} 个文件到...`;
-    document.getElementById('moveModal').classList.add('show');
-}
-
-function closeMoveModal() {
-    document.getElementById('moveModal').classList.remove('show');
-    moveTargetPaths = [];
-}
-
-document.getElementById('moveCancelBtn').addEventListener('click', closeMoveModal);
-document.getElementById('moveModal').addEventListener('click', (e) => {
-    if (e.target.id === 'moveModal') closeMoveModal();
-});
-
-async function confirmMove() {
-    if (!moveTargetPaths.length) return closeMoveModal();
-    const selectVal = moveFolderSelect.value;
-    let target;
-    if (selectVal === '__auto__') target = { auto: true, folder: '' };
-    else if (selectVal === '__root__') target = { auto: false, folder: '' };
-    else if (selectVal === '__custom__') target = { auto: false, folder: sanitizeFolder(moveCustomInput.value) };
-    else target = { auto: false, folder: sanitizeFolder(selectVal) };
-
-    const plan = new Map();
-    const addPlan = (oldPath) => {
-        if (!oldPath || plan.has(oldPath)) return;
-        const filename = oldPath.split('/').pop();
-        const dir = target.auto ? autoClassifyDir(filename) : target.folder;
-        const newPath = dir ? `${dir}/${filename}` : filename;
-        plan.set(oldPath, newPath);
-    };
-
-    moveTargetPaths.forEach(p => {
-        addPlan(p);
-        if (/\.(mp3|wav|m4a|ogg|flac|aac)$/i.test(p)) {
-            const baseKey = p.replace(/\.[^./]+$/, '').toLowerCase();
-            const lrcInfo = lrcMap[baseKey];
-            if (lrcInfo && lrcInfo.path) addPlan(lrcInfo.path);
-        }
-    });
-
-    const moveEntries = [];
-    const targetSet = new Set();
-    for (const [oldPath, newPath] of plan) {
-        if (oldPath === newPath) continue;
-        const sha = repoBlobMap.get(oldPath);
-        if (!sha) continue;
-        moveEntries.push({ oldPath, newPath, sha });
-        targetSet.add(newPath);
-    }
-
-    if (!moveEntries.length) {
-        closeMoveModal();
-        return showToast('文件已经在目标文件夹里啦~');
-    }
-
-    const conflicts = [];
-    for (const e of moveEntries) {
-        const existingSha = repoBlobMap.get(e.newPath);
-        if (existingSha && existingSha !== e.sha) conflicts.push(e);
-    }
-    if (conflicts.length) {
-        const sample = conflicts.slice(0, 3).map(c => c.newPath).join('\n');
-        const msg = `目标位置已有 ${conflicts.length} 个同名文件：\n${sample}${conflicts.length > 3 ? '\n...' : ''}\n\n点“确定”覆盖，点“取消”放弃移动`;
-        if (!confirm(msg)) return;
-    }
-
-    closeMoveModal();
-    isUploading = true;
-    showToast(`正在移动 ${moveEntries.length} 个文件...`);
-
-    try {
-        const opsByPath = new Map();
-        for (const e of moveEntries) {
-            const existingSha = repoBlobMap.get(e.newPath);
-            if (!(existingSha && existingSha === e.sha)) {
-                opsByPath.set(e.newPath, { path: e.newPath, mode: '100644', type: 'blob', sha: e.sha });
-            }
-            if (!targetSet.has(e.oldPath)) {
-                opsByPath.set(e.oldPath, { path: e.oldPath, mode: '100644', type: 'blob', sha: null });
-            }
-        }
-        const ops = [...opsByPath.values()];
-        if (!ops.length) {
-            showToast('无需移动');
-        } else {
-            await applyTreeOps(ops, `移动 ${moveEntries.length} 个文件 (${new Date().toLocaleString('zh-CN')})`);
-            selectedPaths.clear();
-            showToast(`成功移动 ${moveEntries.length} 个文件！🐾`);
-            await loadGallery();
-        }
-    } catch (e) {
-        showToast(`移动失败: ${e.message}`, true);
-    } finally {
-        isUploading = false;
-    }
-}
-document.getElementById('moveConfirmBtn').addEventListener('click', confirmMove);
-
-/* ---------- 批量选择 / 删除 ---------- */
-function refreshBatchBar() {
-    const count = selectedPaths.size;
-    document.getElementById('batchCount').textContent = `已选 ${count} 项`;
-    const show = count > 0;
-    document.getElementById('batchBar').classList.toggle('show', show);
-    document.body.classList.toggle('has-batch-bar', show);
-}
-
-function syncCheckboxes() {
-    document.querySelectorAll('.card-check').forEach(cb => {
-        cb.checked = selectedPaths.has(cb.dataset.path);
-    });
-}
-
-document.getElementById('selectAllBtn').addEventListener('click', () => {
-    allGalleryPaths.forEach(p => selectedPaths.add(p));
-    syncCheckboxes();
-    refreshBatchBar();
-});
-
-document.getElementById('clearSelectBtn').addEventListener('click', () => {
-    selectedPaths.clear();
-    syncCheckboxes();
-    refreshBatchBar();
-});
-
-document.getElementById('batchMoveBtn').addEventListener('click', () => {
-    if (!selectedPaths.size) return;
-    openMoveModal([...selectedPaths]);
-});
-
-document.getElementById('batchDeleteBtn').addEventListener('click', batchDeleteSelected);
-
-async function batchDeleteSelected() {
-    if (isUploading) return showToast('正在处理中，稍等一下~', true);
-    if (!selectedPaths.size) return;
-
-    const paths = [...selectedPaths];
-    const deleteSet = new Set(paths);
-    paths.forEach(p => {
-        if (/\.(mp3|wav|m4a|ogg|flac|aac)$/i.test(p)) {
-            const baseKey = p.replace(/\.[^./]+$/, '').toLowerCase();
-            if (lrcMap[baseKey]) deleteSet.add(lrcMap[baseKey].path);
-        }
-    });
-    const deletePaths = [...deleteSet];
-    const extra = deletePaths.length - paths.length;
-    if (!confirm(`确定删除所选的 ${paths.length} 个文件吗？${extra ? `\n会同时删除 ${extra} 个关联歌词文件` : ''}`)) return;
-
-    isUploading = true;
-    showToast('正在删除...');
-    try {
-        const ops = deletePaths.map(p => ({ path: p, mode: '100644', type: 'blob', sha: null }));
-        await applyTreeOps(ops, `批量删除 ${deletePaths.length} 个文件 (${new Date().toLocaleString('zh-CN')})`);
-        selectedPaths.clear();
-        showToast(`已删除 ${deletePaths.length} 个文件`);
-        await loadGallery();
-    } catch (e) {
-        showToast(`删除失败: ${e.message}`, true);
-    } finally {
-        isUploading = false;
-    }
-}
+/* ---------- 批量选择 ---------- */
+function refreshBatchBar(){const count=selectedPaths.size;document.getElementById('batchCount').textContent=`已选 ${count} 项`;const show=count>0;document.getElementById('batchBar').classList.toggle('show',show);document.body.classList.toggle('has-batch-bar',show)}
+function syncCheckboxes(){document.querySelectorAll('.card-check').forEach(cb=>{cb.checked=selectedPaths.has(cb.dataset.path)})}
+document.getElementById('selectAllBtn').addEventListener('click',()=>{allGalleryPaths.forEach(p=>selectedPaths.add(p));syncCheckboxes();refreshBatchBar()});
+document.getElementById('clearSelectBtn').addEventListener('click',()=>{selectedPaths.clear();syncCheckboxes();refreshBatchBar()});
+document.getElementById('batchMoveBtn').addEventListener('click',()=>{if(!selectedPaths.size)return;openMoveModal([...selectedPaths])});
+document.getElementById('batchDeleteBtn').addEventListener('click',batchDeleteSelected);
+async function batchDeleteSelected(){if(isUploading)return showToast('正在处理中，稍等一下~',true);if(!selectedPaths.size)return;const paths=[...selectedPaths];const deleteSet=new Set(paths);paths.forEach(p=>{if(/\.(mp3|wav|m4a|ogg|flac|aac)$/i.test(p)){const baseKey=p.replace(/\.[^./]+$/,'').toLowerCase();if(lrcMap[baseKey])deleteSet.add(lrcMap[baseKey].path)}});const deletePaths=[...deleteSet];const extra=deletePaths.length-paths.length;if(!confirm(`确定删除所选的 ${paths.length} 个文件吗？${extra?`\n会同时删除 ${extra} 个关联歌词文件`:''}`))return;isUploading=true;showToast('正在删除...');try{const ops=deletePaths.map(p=>({path:p,mode:'100644',type:'blob',sha:null}));await applyTreeOps(ops,`批量删除 ${deletePaths.length} 个文件 (${new Date().toLocaleString('zh-CN')})`);selectedPaths.clear();showToast(`已删除 ${deletePaths.length} 个文件`);await loadGallery()}catch(e){showToast(`删除失败: ${e.message}`,true)}finally{isUploading=false}}
 
 /* ---------- 图库 ---------- */
-async function loadGallery() {
-    const gallery = document.getElementById('gallery');
-    if (!token) {
-        gallery.innerHTML = '<p style="color:#999; text-align:center; font-size:13px;">输入钥匙后就能看到图库啦~</p>';
-        return;
-    }
-    gallery.innerHTML = '<p style="color:#999; text-align:center; font-size:13px;">正在加载中...</p>';
-    try {
-        const treeData = await fetchRepoTree();
-        if (treeData.truncated) showToast('仓库文件太多，图库可能显示不全', true);
-        const tree = treeData.tree || [];
+async function loadGallery(){const gallery=document.getElementById('gallery');if(!token){gallery.innerHTML='<p style="color:#999;text-align:center;font-size:13px;">输入钥匙后就能看到图库啦~</p>';return}gallery.innerHTML='<p style="color:#999;text-align:center;font-size:13px;">正在加载中...</p>';try{const treeData=await fetchRepoTree();if(treeData.truncated)showToast('仓库文件太多，图库可能显示不全',true);const tree=treeData.tree||[];
+repoBlobMap=new Map();lrcMap={};const folderDirs=new Set();tree.forEach(t=>{if(t.type==='blob'){repoBlobMap.set(t.path,t.sha);const dir=t.path.includes('/')?t.path.slice(0,t.path.lastIndexOf('/')):'';if(dir)folderDirs.add(dir)}});knownDirs=folderDirs;updateFolderOptions([...folderDirs]);
+const files=[];tree.forEach(t=>{if(t.type!=='blob')return;if(t.path==='index.html'||t.path==='README.md'||t.path==='CNAME')return;const segs=t.path.split('/');if(segs.some(seg=>seg.startsWith('.')))return;if(/\.lrc$/i.test(t.path)){const key=t.path.replace(/\.lrc$/i,'').toLowerCase();lrcMap[key]={path:t.path,sha:t.sha,rawUrl:rawUrl(t.path)};return}files.push(t)});
+allGalleryPaths=files.map(f=>f.path);selectedPaths=new Set([...selectedPaths].filter(p=>repoBlobMap.has(p)&&!/\.lrc$/i.test(p)));refreshBatchBar();gallery.innerHTML='';if(!files.length){gallery.innerHTML='<p style="color:#999;text-align:center;font-size:13px;">空空如也，快去传点图吧~</p>';return}
+const groups=new Map();files.forEach(f=>{const dir=f.path.includes('/')?f.path.slice(0,f.path.lastIndexOf('/')):'';if(!groups.has(dir))groups.set(dir,[]);groups.get(dir).push(f)});const dirs=[...groups.keys()].sort((a,b)=>{if(a===''&&b!=='')return 1;if(a!==''&&b==='')return -1;return a.localeCompare(b,'zh-CN')});
+dirs.forEach(dir=>{const groupFiles=groups.get(dir).sort((a,b)=>a.path.localeCompare(b.path,'zh-CN'));const section=document.createElement('div');section.className='folder-section';if(collapseState[dir])section.classList.add('collapsed');const title=dir===''?'🏠 根目录':'📁 '+dir;const header=document.createElement('div');header.className='folder-header';header.innerHTML=`<span class="folder-title">${escapeHtml(title)}</span><span class="folder-count">${groupFiles.length}</span><span class="folder-arrow">▾</span>`;header.addEventListener('click',()=>{collapseState[dir]=!collapseState[dir];section.classList.toggle('collapsed',!!collapseState[dir])});const grid=document.createElement('div');grid.className='grid';
+groupFiles.forEach(file=>{const name=file.path.split('/').pop();const isImg=/\.(jpg|jpeg|png|gif|webp|svg|bmp|ico)$/i.test(name);const isAudio=/\.(mp3|wav|m4a|ogg|flac|aac)$/i.test(name);const isVideo=/\.(mp4|webm|mov)$/i.test(name);const rUrl=rawUrl(file.path);const pUrl=pagesUrl(file.path);const baseKey=file.path.replace(/\.[^./]+$/,'').toLowerCase();const lrcInfo=isAudio?lrcMap[baseKey]:null;const card=document.createElement('div');card.className='card';let previewHtml='';if(isImg)previewHtml=`<img src="${rUrl}" loading="lazy">`;else if(isAudio)previewHtml=`<audio controls preload="none" src="${rUrl}"></audio>`;else if(isVideo)previewHtml=`<video controls preload="none" src="${rUrl}"></video>`;else previewHtml=`<span style="font-size:30px;">📄</span>`;
+card.innerHTML=`<div class="preview">${previewHtml}</div>${lrcInfo?'<div class="lyrics-box"></div>':''}<div class="info"><div class="filename-row"><input type="checkbox" class="card-check"><div class="filename" title="${escapeHtml(file.path)}">${escapeHtml(name)}</div></div><input type="text" class="link-input" value="${escapeHtml(pUrl)}" readonly><div class="actions"><button class="btn-copy">复制</button><button class="btn-move">移动</button><button class="btn-danger">删除</button></div></div>`;
+const checkbox=card.querySelector('.card-check');checkbox.dataset.path=file.path;checkbox.checked=selectedPaths.has(file.path);checkbox.addEventListener('change',()=>{if(checkbox.checked)selectedPaths.add(file.path);else selectedPaths.delete(file.path);refreshBatchBar()});card.querySelector('.btn-copy').addEventListener('click',()=>copyText(pUrl));card.querySelector('.btn-move').addEventListener('click',()=>openMoveModal([file.path]));card.querySelector('.btn-danger').addEventListener('click',()=>deleteFile(file.path,file.sha,lrcInfo?lrcInfo.path:null,lrcInfo?lrcInfo.sha:null));card.querySelector('.link-input').addEventListener('click',function(){this.select()});
+if(isAudio&&lrcInfo){const audio=card.querySelector('audio');const box=card.querySelector('.lyrics-box');let lrcLines=null;let currentIdx=-1;const initLyrics=async()=>{if(lrcLines)return;try{const text=await fetchLrcText(lrcInfo.rawUrl);lrcLines=parseLrc(text);if(!lrcLines.length){box.style.display='none';return}box.style.display='block';box.innerHTML='';lrcLines.forEach((l,idx)=>{const div=document.createElement('div');div.className='lyrics-line';div.dataset.idx=idx;div.textContent=l.text;box.appendChild(div)})}catch{box.style.display='none'}};audio.addEventListener('play',initLyrics);audio.addEventListener('timeupdate',()=>{if(!lrcLines)return;const t=audio.currentTime;let idx=-1;for(let i=0;i<lrcLines.length;i++){if(lrcLines[i].time<=t+0.15)idx=i;else break}if(idx!==currentIdx){currentIdx=idx;const linesEl=box.querySelectorAll('.lyrics-line');linesEl.forEach((el,i)=>el.classList.toggle('active',i===idx));const active=box.querySelector('.lyrics-line.active');if(active){const target=active.offsetTop-box.clientHeight/2+active.clientHeight/2;box.scrollTo({top:Math.max(0,target),behavior:'smooth'})}}})}
+grid.appendChild(card)});section.appendChild(header);section.appendChild(grid);gallery.appendChild(section)})}catch(err){gallery.innerHTML=`<p style="color:#ff6b6b;text-align:center;font-size:13px;">${escapeHtml(err.message)}</p>`}}
 
-        repoBlobMap = new Map();
-        lrcMap = {};
-        const folderDirs = new Set();
+function copyText(text){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>showToast('复制成功啦🐾')).catch(()=>fallbackCopy(text))}else fallbackCopy(text)}
+function fallbackCopy(text){const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');showToast('复制成功啦🐾')}catch{showToast('复制失败',true)}document.body.removeChild(ta)}
+async function deleteFile(path,sha,lrcPath,lrcSha){if(isUploading)return showToast('正在处理中，稍等一下~',true);if(!confirm(`真的不要 ${path} 了吗？${lrcPath?'\n会同时删除歌词 '+lrcPath:''}`))return;isUploading=true;showToast('正在删除...');try{const ops=[{path,mode:'100644',type:'blob',sha:null}];if(lrcPath)ops.push({path:lrcPath,mode:'100644',type:'blob',sha:null});await applyTreeOps(ops,`删除了 ${path}`);selectedPaths.delete(path);showToast('已经删掉啦');await loadGallery()}catch(e){showToast(`删除失败: ${e.message}`,true)}finally{isUploading=false}}
 
-        tree.forEach(t => {
-            if (t.type === 'blob') {
-                repoBlobMap.set(t.path, t.sha);
-                const dir = t.path.includes('/') ? t.path.slice(0, t.path.lastIndexOf('/')) : '';
-                if (dir) folderDirs.add(dir);
-            }
-        });
-        knownDirs = folderDirs;
-        updateFolderOptions([...folderDirs]);
-
-        const files = [];
-        tree.forEach(t => {
-            if (t.type !== 'blob') return;
-            if (t.path === 'index.html' || t.path === 'README.md' || t.path === 'CNAME') return;
-            const segs = t.path.split('/');
-            if (segs.some(seg => seg.startsWith('.'))) return;
-            if (/\.lrc$/i.test(t.path)) {
-                const key = t.path.replace(/\.lrc$/i, '').toLowerCase();
-                lrcMap[key] = { path: t.path, sha: t.sha, rawUrl: rawUrl(t.path) };
-                return;
-            }
-            files.push(t);
-        });
-
-        allGalleryPaths = files.map(f => f.path);
-        selectedPaths = new Set([...selectedPaths].filter(p => repoBlobMap.has(p) && !/\.lrc$/i.test(p)));
-        refreshBatchBar();
-
-        gallery.innerHTML = '';
-        if (!files.length) {
-            gallery.innerHTML = '<p style="color:#999; text-align:center; font-size:13px;">空空如也，快去传点图吧~</p>';
-            return;
-        }
-
-        const groups = new Map();
-        files.forEach(f => {
-            const dir = f.path.includes('/') ? f.path.slice(0, f.path.lastIndexOf('/')) : '';
-            if (!groups.has(dir)) groups.set(dir, []);
-            groups.get(dir).push(f);
-        });
-
-        const dirs = [...groups.keys()].sort((a, b) => {
-            if (a === '' && b !== '') return 1;
-            if (a !== '' && b === '') return -1;
-            return a.localeCompare(b, 'zh-CN');
-        });
-
-        dirs.forEach(dir => {
-            const groupFiles = groups.get(dir).sort((a, b) => a.path.localeCompare(b.path, 'zh-CN'));
-            const section = document.createElement('div');
-            section.className = 'folder-section';
-            if (collapseState[dir]) section.classList.add('collapsed');
-
-            const title = dir === '' ? '🏠 根目录' : '📁 ' + dir;
-            const header = document.createElement('div');
-            header.className = 'folder-header';
-            header.innerHTML = `<span class="folder-title">${escapeHtml(title)}</span><span class="folder-count">${groupFiles.length}</span><span class="folder-arrow">▾</span>`;
-            header.addEventListener('click', () => {
-                collapseState[dir] = !collapseState[dir];
-                section.classList.toggle('collapsed', !!collapseState[dir]);
-            });
-
-            const grid = document.createElement('div');
-            grid.className = 'grid';
-
-            groupFiles.forEach(file => {
-                const name = file.path.split('/').pop();
-                const isImg = /\.(jpg|jpeg|png|gif|webp|svg|bmp|ico)$/i.test(name);
-                const isAudio = /\.(mp3|wav|m4a|ogg|flac|aac)$/i.test(name);
-                const isVideo = /\.(mp4|webm|mov)$/i.test(name);
-                const rUrl = rawUrl(file.path);
-                const pUrl = pagesUrl(file.path);
-
-                const baseKey = file.path.replace(/\.[^./]+$/, '').toLowerCase();
-                const lrcInfo = isAudio ? lrcMap[baseKey] : null;
-
-                const card = document.createElement('div');
-                card.className = 'card';
-
-                let previewHtml = '';
-                if (isImg) previewHtml = `<img src="${rUrl}" loading="lazy">`;
-                else if (isAudio) previewHtml = `<audio controls src="${rUrl}"></audio>`;
-                else if (isVideo) previewHtml = `<video controls src="${rUrl}"></video>`;
-                else previewHtml = `<span style="font-size:30px;">📄</span>`;
-
-                card.innerHTML = `
-                    <div class="preview">${previewHtml}</div>
-                    ${lrcInfo ? '<div class="lyrics-box"></div>' : ''}
-                    <div class="info">
-                        <div class="filename-row">
-                            <input type="checkbox" class="card-check">
-                            <div class="filename" title="${escapeHtml(file.path)}">${escapeHtml(name)}</div>
-                        </div>
-                        <input type="text" class="link-input" value="${escapeHtml(pUrl)}" readonly>
-                        <div class="actions">
-                            <button class="btn-copy">复制</button>
-                            <button class="btn-move">移动</button>
-                            <button class="btn-danger">删除</button>
-                        </div>
-                    </div>
-                `;
-
-                const checkbox = card.querySelector('.card-check');
-                checkbox.dataset.path = file.path;
-                checkbox.checked = selectedPaths.has(file.path);
-                checkbox.addEventListener('change', () => {
-                    if (checkbox.checked) selectedPaths.add(file.path);
-                    else selectedPaths.delete(file.path);
-                    refreshBatchBar();
-                });
-
-                card.querySelector('.btn-copy').addEventListener('click', () => copyText(pUrl));
-                card.querySelector('.btn-move').addEventListener('click', () => openMoveModal([file.path]));
-                card.querySelector('.btn-danger').addEventListener('click', () =>
-                    deleteFile(file.path, file.sha, lrcInfo ? lrcInfo.path : null, lrcInfo ? lrcInfo.sha : null)
-                );
-                card.querySelector('.link-input').addEventListener('click', function () { this.select(); });
-
-                if (isAudio && lrcInfo) {
-                    const audio = card.querySelector('audio');
-                    const box = card.querySelector('.lyrics-box');
-                    let lrcLines = null;
-                    let currentIdx = -1;
-
-                    const initLyrics = async () => {
-                        if (lrcLines) return;
-                        try {
-                            const text = await fetchLrcText(lrcInfo.rawUrl);
-                            lrcLines = parseLrc(text);
-                            if (!lrcLines.length) { box.style.display = 'none'; return; }
-                            box.style.display = 'block';
-                            box.innerHTML = '';
-                            lrcLines.forEach((l, idx) => {
-                                const div = document.createElement('div');
-                                div.className = 'lyrics-line';
-                                div.dataset.idx = idx;
-                                div.textContent = l.text;
-                                box.appendChild(div);
-                            });
-                        } catch {
-                            box.style.display = 'none';
-                        }
-                    };
-
-                    audio.addEventListener('play', initLyrics);
-                    audio.addEventListener('timeupdate', () => {
-                        if (!lrcLines) return;
-                        const t = audio.currentTime;
-                        let idx = -1;
-                        for (let i = 0; i < lrcLines.length; i++) {
-                            if (lrcLines[i].time <= t + 0.15) idx = i;
-                            else break;
-                        }
-                        if (idx !== currentIdx) {
-                            currentIdx = idx;
-                            const linesEl = box.querySelectorAll('.lyrics-line');
-                            linesEl.forEach((el, i) => el.classList.toggle('active', i === idx));
-                            const active = box.querySelector('.lyrics-line.active');
-                            if (active) {
-                                const target = active.offsetTop - box.clientHeight / 2 + active.clientHeight / 2;
-                                box.scrollTo({ top: Math.max(0, target), behavior: 'smooth' });
-                            }
-                        }
-                    });
-                }
-
-                grid.appendChild(card);
-            });
-
-            section.appendChild(header);
-            section.appendChild(grid);
-            gallery.appendChild(section);
-        });
-    } catch (err) {
-        gallery.innerHTML = `<p style="color:#ff6b6b; text-align:center; font-size:13px;">${escapeHtml(err.message)}</p>`;
-    }
-}
-
-function copyText(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast('复制成功啦🐾')).catch(() => fallbackCopy(text));
-    } else fallbackCopy(text);
-}
-function fallbackCopy(text) {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    try { document.execCommand('copy'); showToast('复制成功啦🐾'); }
-    catch { showToast('复制失败', true); }
-    document.body.removeChild(ta);
-}
-
-async function deleteFile(path, sha, lrcPath, lrcSha) {
-    if (isUploading) return showToast('正在处理中，稍等一下~', true);
-    if (!confirm(`真的不要 ${path} 了吗？${lrcPath ? '\n会同时删除歌词 ' + lrcPath : ''}`)) return;
-
-    isUploading = true;
-    showToast('正在删除...');
-    try {
-        const ops = [{ path, mode: '100644', type: 'blob', sha: null }];
-        if (lrcPath) ops.push({ path: lrcPath, mode: '100644', type: 'blob', sha: null });
-        await applyTreeOps(ops, `删除了 ${path}`);
-        selectedPaths.delete(path);
-        showToast('已经删掉啦');
-        await loadGallery();
-    } catch (e) {
-        showToast(`删除失败: ${e.message}`, true);
-    } finally {
-        isUploading = false;
-    }
-}
-
-onFolderSelectChange();
-onMoveFolderChange();
-if (token) loadGallery();
+onFolderSelectChange();onMoveFolderChange();if(token)loadGallery();
 </script>
 </body>
 </html>
